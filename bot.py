@@ -125,7 +125,7 @@ async def _post_doggle(channel, board):
     diff_label = "Nerd" if board.get("difficulty") == "nerd" else "Normal"
     header = (
         f"🐕 **DOGGLE #{board['number']}** 🐕\n"
-        f"**Difficulty:** {diff_label}  |  **Letters:** {board['letters']}  |  **Category:** {board['hint']}\n\n"
+        f"**Difficulty:** {diff_label}  |  **Letters:** {board['letters']}  |  **Category:** ||{board['hint']}||\n\n"
         f"{board['preview']}\n\n"
         f"What RS word was guessed? 🎯  ||{board['answer']}||"
     )
