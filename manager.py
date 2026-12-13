@@ -19,6 +19,7 @@ _CHANNEL_PRESETS = {
         ("General Chat",  "472851820448972800"),
         ("Announcements", "478724610330722305"),
         ("Bot Commands",  "473211044307664907"),
+        ("Dog Channel",   "1581646585958502450"),
     ],
     "osrs": [
         ("General Chat",  "1554536023235502163"),
