@@ -133,7 +133,9 @@ async def _post_doggle(channel, board):
         f"{board['preview']}\n\n"
         f"What RS word was guessed? 🎯  ||{board['answer']}||"
     )
-    await channel.send(header)
+    msg = await channel.send(header)
+    await msg.add_reaction("✅")
+    await msg.add_reaction("❌")
 
 
 def load_question_tracking():
