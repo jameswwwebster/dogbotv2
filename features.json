@@ -20,5 +20,9 @@
     "trivia_output_channel": 1536070221876428941,
     "booster_giveaway_enabled": true,
     "booster_reminder_enabled": true,
-    "booster_force_refresh": 1790595855.4364815
+    "booster_force_refresh": 1790595855.4364815,
+    "doggle_enabled": false,
+    "doggle_channel": 0,
+    "doggle_time": "10:00",
+    "doggle_board_index": 0
 }

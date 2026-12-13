@@ -1,0 +1,1666 @@
+[
+  {
+    "number": 1,
+    "answer": "VORAGO",
+    "preview": "🟩⬛🟩⬛⬛⬛  VIRTUS\n⬛🟨⬛⬛🟨⬛  BRUTAL\n🟨🟨⬛⬛⬛⬛  ARCHER",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Boss"
+  },
+  {
+    "number": 2,
+    "answer": "ZOGRE",
+    "preview": "⬛⬛⬛⬛🟩  BLADE\n⬛⬛🟨🟨⬛  SHOES\n⬛⬛⬛🟨⬛  ASHES\n⬛⬛🟨⬛⬛  PIZZA",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Monster"
+  },
+  {
+    "number": 3,
+    "answer": "BARROWS",
+    "preview": "⬛🟩⬛⬛⬛⬛⬛  DAMAGED\n⬛⬛⬛⬛🟨⬛⬛  ZILYANA\n⬛🟨⬛🟨⬛⬛🟨  MONSTER",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Minigame"
+  },
+  {
+    "number": 4,
+    "answer": "IORWERTH",
+    "preview": "⬛⬛🟨🟩⬛⬛⬛⬛  SNOWBALL\n⬛🟨⬛🟨🟨🟨⬛⬛  DEVOTION\n🟩⬛⬛🟨🟨⬛⬛⬛  IMPERIUM",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Clan"
+  },
+  {
+    "number": 5,
+    "answer": "KWUARM",
+    "preview": "🟨🟨⬛⬛⬛⬛  RUINED\n⬛⬛🟨🟩⬛⬛  TOMATO\n⬛⬛🟨⬛⬛⬛  BLADED",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Herb"
+  },
+  {
+    "number": 6,
+    "answer": "KARIL",
+    "preview": "⬛⬛⬛🟨⬛  MOULD\n🟨⬛⬛⬛⬛  ACHTO\n⬛⬛⬛⬛🟩  STOOL\n⬛🟩⬛⬛⬛  CACHE",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Boss"
+  },
+  {
+    "number": 7,
+    "answer": "ARMADYL",
+    "preview": "⬛⬛⬛🟩⬛⬛⬛  PENANCE\n⬛🟩🟨⬛⬛⬛🟩  PRAESUL\n⬛🟨⬛⬛⬛⬛⬛  CANOPIC",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "God"
+  },
+  {
+    "number": 8,
+    "answer": "CATHERBY",
+    "preview": "🟨⬛⬛⬛⬛⬛⬛⬛  BLOOMING\n⬛⬛⬛⬛⬛⬛🟨🟩  INFINITY\n⬛🟨⬛⬛🟨⬛⬛⬛  DEVOTION",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Location"
+  },
+  {
+    "number": 9,
+    "answer": "SUMONA",
+    "preview": "⬛⬛⬛⬛⬛⬛  LITTLE\n🟨⬛⬛⬛🟨⬛  MEDIUM\n🟩⬛⬛🟩🟩⬛  STRONG",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "NPC"
+  },
+  {
+    "number": 10,
+    "answer": "HEFIN",
+    "preview": "⬛⬛⬛⬛⬛  TROUT\n⬛⬛🟨⬛🟩  GREEN\n⬛⬛⬛⬛🟨  CRATE\n⬛🟨🟨⬛⬛  THIRD",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "Clan"
+  },
+  {
+    "number": 11,
+    "answer": "VANNAKA",
+    "preview": "🟨⬛⬛⬛⬛⬛⬛  NOXIOUS\n⬛⬛🟨⬛⬛⬛⬛  LEATHER\n⬛🟩⬛🟨⬛⬛⬛  HARVEST",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "NPC"
+  },
+  {
+    "number": 12,
+    "answer": "GRAARDOR",
+    "preview": "⬛⬛🟨⬛⬛⬛⬛⬛  LEGGINGS\n⬛⬛⬛⬛⬛⬛🟩⬛  SKELETON\n⬛⬛⬛⬛⬛🟨🟨🟩  TZEKHAAR",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Boss"
+  },
+  {
+    "number": 13,
+    "answer": "GUTHAN",
+    "preview": "⬛🟨🟨⬛⬛⬛  ENGINE\n⬛🟩🟨⬛⬛⬛  BUNDLE\n⬛🟨🟩⬛⬛⬛  BATTLE",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Boss"
+  },
+  {
+    "number": 14,
+    "answer": "GHAST",
+    "preview": "⬛⬛⬛⬛⬛  MELEE\n🟩⬛⬛⬛⬛  GUIDE\n🟨⬛⬛⬛⬛  ARROW\n🟨⬛⬛🟨🟨  SMITH",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Monster"
+  },
+  {
+    "number": 15,
+    "answer": "KHOPESH",
+    "preview": "🟨🟨⬛⬛⬛⬛⬛  SPICATI\n⬛🟨⬛🟨⬛🟨⬛  LOBSTER\n⬛⬛🟩🟨⬛⬛⬛  OROKAMI",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Weapon"
+  },
+  {
+    "number": 16,
+    "answer": "HERBLORE",
+    "preview": "🟨⬛⬛🟨⬛⬛⬛🟩  ENTRANCE\n⬛⬛🟩⬛⬛🟨⬛⬛  PARTYHAT\n⬛⬛⬛🟨🟨⬛⬛⬛  IMPERIUM",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Skill"
+  },
+  {
+    "number": 17,
+    "answer": "GUTHIX",
+    "preview": "⬛⬛⬛🟨🟨⬛  EFFIGY\n⬛⬛⬛🟨⬛🟨  LOCUST\n⬛⬛🟩🟨⬛⬛  ACTIVE",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "God"
+  },
+  {
+    "number": 18,
+    "answer": "TORVA",
+    "preview": "⬛⬛⬛🟨⬛  CLEAN\n⬛⬛🟩🟨⬛  MURAL\n🟨🟩⬛⬛⬛  ROBES\n⬛⬛🟨⬛🟨  LEVER",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "Armour"
+  },
+  {
+    "number": 19,
+    "answer": "CHAKRAM",
+    "preview": "⬛⬛⬛🟨⬛🟩⬛  SPECIAL\n⬛⬛⬛⬛⬛⬛🟨  BOOSTER\n⬛⬛🟩⬛🟨⬛🟨  LEATHER",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Weapon"
+  },
+  {
+    "number": 20,
+    "answer": "ZYGOMITE",
+    "preview": "🟨⬛⬛⬛⬛⬛⬛🟩  TREASURE\n🟨⬛⬛🟩🟨⬛⬛🟨  MAHOGANY\n⬛⬛⬛⬛🟨⬛⬛⬛  BALLOONS",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Monster"
+  },
+  {
+    "number": 21,
+    "answer": "HYDRIX",
+    "preview": "⬛⬛⬛🟨🟩⬛  ACADIA\n⬛⬛🟨🟨⬛⬛  BURIAL\n⬛🟨⬛🟨⬛⬛  SHADOW",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Gem"
+  },
+  {
+    "number": 22,
+    "answer": "ARRAV",
+    "preview": "⬛⬛⬛⬛⬛  SHELF\n⬛⬛⬛🟩⬛  METAL\n⬛⬛⬛🟨🟨  HYDRA\n🟩⬛⬛⬛⬛  ABYSS",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "NPC"
+  },
+  {
+    "number": 23,
+    "answer": "BLURITE",
+    "preview": "⬛🟨⬛⬛⬛🟨🟨  SUPPORT\n⬛⬛⬛🟨🟩⬛⬛  FACTION\n⬛⬛⬛⬛⬛⬛⬛  OFFHAND",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Ore"
+  },
+  {
+    "number": 24,
+    "answer": "ARGONITE",
+    "preview": "⬛⬛🟨⬛⬛🟨⬛🟩  HERBLORE\n⬛🟨🟨⬛⬛⬛⬛⬛  WORKSHOP\n🟩🟩⬛🟩⬛⬛🟨⬛  ARMOURED",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Metal"
+  },
+  {
+    "number": 25,
+    "answer": "TURAEL",
+    "preview": "⬛🟨⬛⬛🟩🟨  FLOWER\n⬛⬛🟨⬛⬛⬛  POTION\n⬛⬛⬛⬛⬛⬛  GODBOW",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "NPC"
+  },
+  {
+    "number": 26,
+    "answer": "TELOS",
+    "preview": "⬛⬛🟨⬛🟨  GNOME\n⬛⬛🟨⬛🟨  WHEEL\n🟨⬛⬛⬛⬛  SWAMP\n⬛🟩⬛⬛⬛  BEACH",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "Boss"
+  },
+  {
+    "number": 27,
+    "answer": "ZILYANA",
+    "preview": "⬛⬛⬛⬛🟩⬛⬛  MESSAGE\n⬛🟩🟨⬛⬛🟩⬛  DIAMOND\n⬛⬛⬛🟨⬛⬛⬛  GREAVES",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Boss"
+  },
+  {
+    "number": 28,
+    "answer": "TAVERLEY",
+    "preview": "⬛🟨⬛⬛🟩⬛🟩⬛  REFORGED\n⬛🟨🟨⬛🟨⬛⬛⬛  CRAFTING\n🟨⬛⬛⬛⬛⬛⬛⬛  LUMINOUS",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Location"
+  },
+  {
+    "number": 29,
+    "answer": "CHOMPY",
+    "preview": "⬛⬛🟨⬛⬛⬛  ARCANE\n⬛⬛🟨⬛⬛🟩  SUPPLY\n⬛⬛🟨⬛🟨⬛  RAPTOR",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Creature"
+  },
+  {
+    "number": 30,
+    "answer": "AHRIM",
+    "preview": "🟩⬛🟨⬛⬛  ACHTO\n⬛⬛⬛⬛⬛  BUNNY\n🟩⬛⬛🟨⬛  AZURE\n⬛⬛⬛🟨⬛  KEBAB",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Boss"
+  },
+  {
+    "number": 31,
+    "answer": "FALADOR",
+    "preview": "🟨⬛⬛🟨⬛⬛⬛  OBELISK\n⬛🟨⬛🟨⬛🟨🟨  JOURNAL\n🟩⬛🟨⬛⬛⬛🟩  FEATHER",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Location"
+  },
+  {
+    "number": 32,
+    "answer": "YAKAMARU",
+    "preview": "⬛⬛🟨🟩⬛⬛⬛⬛  STRANGER\n⬛⬛⬛🟨⬛⬛⬛⬛  ELDRITCH\n🟨🟨⬛⬛⬛⬛⬛⬛  ARGONITE",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Boss"
+  },
+  {
+    "number": 33,
+    "answer": "TZHAAR",
+    "preview": "⬛⬛🟨🟩⬛⬛  POTATO\n⬛⬛🟨⬛⬛🟩  PLAYER\n🟩🟨⬛⬛🟨⬛  TROPHY",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Race"
+  },
+  {
+    "number": 34,
+    "answer": "CRWYS",
+    "preview": "⬛⬛⬛⬛⬛  MOUND\n🟩⬛⬛⬛⬛  CHICK\n⬛⬛⬛🟨⬛  HEART\n🟩⬛⬛⬛⬛  CLOTH",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Clan"
+  },
+  {
+    "number": 35,
+    "answer": "KARAMJA",
+    "preview": "⬛⬛⬛⬛⬛🟨⬛  LECTERN\n🟨🟩⬛⬛⬛🟨⬛  MASTERY\n⬛⬛⬛⬛⬛🟨⬛  BOTTOMS",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Location"
+  },
+  {
+    "number": 36,
+    "answer": "GODSWORD",
+    "preview": "🟨⬛⬛⬛⬛🟨⬛⬛  SCABARAS\n🟨⬛🟨⬛🟩⬛⬛🟩  DUSKWEED\n⬛🟩🟨🟩⬛⬛⬛⬛  FORSAKEN",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Weapon"
+  },
+  {
+    "number": 37,
+    "answer": "MUSPAH",
+    "preview": "⬛🟩⬛⬛⬛⬛  RUBBLE\n⬛⬛⬛🟨🟨⬛  LOCUST\n🟩🟨⬛⬛⬛⬛  MARKER",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Monster"
+  },
+  {
+    "number": 38,
+    "answer": "SUQAH",
+    "preview": "⬛⬛⬛🟨⬛  LIGHT\n⬛⬛⬛⬛⬛  KNIFE\n⬛🟨⬛⬛⬛  FAYRE\n⬛⬛⬛⬛🟩  NORTH",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Monster"
+  },
+  {
+    "number": 39,
+    "answer": "YANILLE",
+    "preview": "⬛🟩⬛⬛⬛🟨🟨  CAPTAIN\n⬛⬛🟨🟨⬛⬛⬛  GREAVES\n⬛🟩⬛⬛⬛🟨⬛  HATCHET",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Location"
+  },
+  {
+    "number": 40,
+    "answer": "ELIDINIS",
+    "preview": "🟩🟨⬛⬛⬛⬛⬛⬛  ENHANCER\n🟨🟨⬛⬛⬛⬛🟨⬛  SERGEANT\n⬛⬛⬛⬛⬛🟨🟨🟨  TORTOISE",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "God"
+  },
+  {
+    "number": 41,
+    "answer": "KURASK",
+    "preview": "⬛⬛🟩🟩⬛⬛  PIRATE\n🟨⬛⬛🟨⬛⬛  SPIKED\n⬛⬛⬛⬛⬛⬛  BOTTLE",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Monster"
+  },
+  {
+    "number": 42,
+    "answer": "VERAC",
+    "preview": "⬛⬛⬛⬛⬛  BLOOD\n⬛🟨⬛🟨⬛  FANCY\n⬛⬛⬛🟩⬛  HUMAN\n⬛⬛🟨🟨⬛  SWARM",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Boss"
+  },
+  {
+    "number": 43,
+    "answer": "VORKATH",
+    "preview": "⬛⬛⬛🟨⬛⬛⬛  SUPREME\n⬛⬛🟨🟨🟨⬛⬛  DWARVEN\n⬛⬛⬛⬛🟩🟩⬛  SPICATI",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Boss"
+  },
+  {
+    "number": 44,
+    "answer": "TIRANNWN",
+    "preview": "⬛🟨⬛🟨⬛⬛⬛⬛  BASILISK\n⬛🟨⬛⬛⬛⬛⬛🟨  CROSSBOW\n⬛⬛🟩⬛⬛⬛⬛⬛  CERBERUS",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Location"
+  },
+  {
+    "number": 45,
+    "answer": "SLISKE",
+    "preview": "🟩🟨⬛🟨⬛⬛  SEEKER\n⬛⬛⬛🟨⬛🟩  RECIPE\n⬛⬛⬛⬛⬛🟨  MANUAL",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Mahjarrat"
+  },
+  {
+    "number": 46,
+    "answer": "ZAROS",
+    "preview": "⬛🟨⬛⬛⬛  GREEN\n⬛⬛🟨🟨⬛  DWARF\n⬛🟨⬛⬛🟩  TOOLS\n🟨🟨⬛⬛⬛  ORDER",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "God"
+  },
+  {
+    "number": 47,
+    "answer": "VARROCK",
+    "preview": "⬛⬛🟨⬛⬛⬛⬛  BLOSSOM\n⬛🟩⬛⬛⬛⬛⬛  HAUNTED\n⬛⬛⬛🟨⬛🟨⬛  SPECIAL",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Location"
+  },
+  {
+    "number": 48,
+    "answer": "PIGZILLA",
+    "preview": "🟨⬛⬛⬛⬛⬛⬛⬛  GODSWORD\n⬛🟩⬛⬛🟨⬛⬛⬛  DISEASED\n⬛⬛⬛🟨🟨⬛⬛⬛  MENAPHOS",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "NPC"
+  },
+  {
+    "number": 49,
+    "answer": "GLACOR",
+    "preview": "⬛🟨⬛🟨⬛⬛  TOMATO\n⬛🟩🟩🟨⬛⬛  PLAGUE\n⬛🟨⬛⬛🟨⬛  DOUBLE",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Monster"
+  },
+  {
+    "number": 50,
+    "answer": "SEREN",
+    "preview": "🟩⬛⬛🟨⬛  STORM\n🟨⬛⬛⬛🟨  EMOTE\n⬛⬛⬛⬛🟨  MAGUS\n⬛⬛⬛🟩🟨  TOWER",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "God"
+  },
+  {
+    "number": 51,
+    "answer": "SIRENIC",
+    "preview": "⬛⬛🟨⬛⬛⬛🟨  PACKAGE\n⬛🟨🟨🟨⬛⬛⬛  DRESSER\n🟩⬛⬛⬛🟨🟨⬛  SAPLING",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Armour"
+  },
+  {
+    "number": 52,
+    "answer": "AVIANSIE",
+    "preview": "⬛⬛⬛⬛⬛⬛⬛🟩  HERBLORE\n⬛🟨⬛⬛⬛🟨🟩⬛  TECTONIC\n⬛⬛🟨⬛⬛🟨🟨⬛  FRAGMENT",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Race"
+  },
+  {
+    "number": 53,
+    "answer": "TOKKUL",
+    "preview": "⬛🟨⬛⬛🟨⬛  PLANKS\n⬛⬛🟨⬛🟨⬛  FROSTY\n⬛🟨⬛⬛🟩⬛  STATUE",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Currency"
+  },
+  {
+    "number": 54,
+    "answer": "ICHOR",
+    "preview": "⬛⬛⬛⬛🟨  FLESH\n⬛⬛⬛🟩⬛  NODON\n⬛⬛⬛⬛⬛  QUEST\n⬛⬛🟨⬛⬛  SEREN",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Item"
+  },
+  {
+    "number": 55,
+    "answer": "KERAPAC",
+    "preview": "⬛⬛⬛🟨⬛⬛⬛  IGNEOUS\n⬛⬛⬛⬛🟨🟨⬛  MYSTERY\n🟨🟩⬛⬛⬛⬛⬛  REFINED",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Boss"
+  },
+  {
+    "number": 56,
+    "answer": "VINDICTA",
+    "preview": "⬛🟩⬛⬛🟩🟨⬛⬛  GIELINOR\n🟨⬛⬛⬛⬛⬛⬛🟨  ARMOURED\n⬛🟨⬛🟨⬛⬛⬛⬛  PARTYHAT",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Boss"
+  },
+  {
+    "number": 57,
+    "answer": "MAZCAB",
+    "preview": "⬛🟨🟨⬛🟩⬛  UMBRAL\n⬛⬛🟨⬛⬛⬛  PRAYER\n⬛⬛🟨⬛⬛⬛  TICKET",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Location"
+  },
+  {
+    "number": 58,
+    "answer": "BRYLL",
+    "preview": "⬛⬛⬛⬛⬛  POUCH\n⬛🟨🟩⬛⬛  ABYSS\n🟩⬛⬛⬛⬛  BEAST\n⬛🟨⬛🟨⬛  HYDRA",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "Item"
+  },
+  {
+    "number": 59,
+    "answer": "ZAMORAK",
+    "preview": "⬛⬛⬛🟨🟨⬛⬛  PICKAXE\n⬛🟨⬛🟨⬛⬛🟨  IMCANDO\n⬛🟩⬛⬛🟨⬛⬛  BALLOON",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "God"
+  },
+  {
+    "number": 60,
+    "answer": "GIELINOR",
+    "preview": "⬛🟨⬛⬛⬛⬛🟨⬛  CRYSTALS\n⬛⬛⬛🟨⬛🟨🟩🟩  SUPERIOR\n⬛🟨🟨⬛⬛⬛🟨🟨  FORSAKEN",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "World"
+  },
+  {
+    "number": 61,
+    "answer": "SKAVID",
+    "preview": "⬛⬛⬛🟨⬛⬛  BUCKET\n⬛⬛⬛⬛⬛⬛  THRONE\n⬛⬛🟩⬛⬛🟨  GRAAHK",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Race"
+  },
+  {
+    "number": 62,
+    "answer": "AIRUT",
+    "preview": "⬛⬛🟨🟨⬛  PLATE\n⬛🟨⬛⬛🟩  CRYPT\n⬛⬛⬛🟨⬛  WOMAN\n⬛🟨⬛⬛⬛  SALVE",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "Monster"
+  },
+  {
+    "number": 63,
+    "answer": "WERGALI",
+    "preview": "⬛🟨⬛⬛⬛🟨⬛  CANOPIC\n⬛🟨🟨⬛⬛⬛⬛  BLESSED\n⬛🟩⬛⬛⬛⬛⬛  TEMPEST",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Herb"
+  },
+  {
+    "number": 64,
+    "answer": "ARDOUGNE",
+    "preview": "⬛🟨🟨⬛⬛⬛⬛🟩  INACTIVE\n🟩🟩⬛⬛⬛⬛⬛⬛  ARMCHAIR\n⬛🟩🟨⬛🟨⬛⬛⬛  BRACELET",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Location"
+  },
+  {
+    "number": 65,
+    "answer": "RUNITE",
+    "preview": "⬛⬛🟨🟨⬛⬛  PORTAL\n⬛⬛⬛⬛🟨⬛  SPADES\n⬛🟩⬛⬛⬛⬛  MUSPAH",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Ore"
+  },
+  {
+    "number": 66,
+    "answer": "KERIS",
+    "preview": "⬛⬛⬛🟩⬛  MAGIC\n⬛⬛🟩⬛🟨  FORGE\n⬛⬛🟨⬛⬛  AGENT\n⬛⬛⬛⬛⬛  BLOOD",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Weapon"
+  },
+  {
+    "number": 67,
+    "answer": "APMEKEN",
+    "preview": "⬛⬛🟨⬛⬛🟩⬛  BLESSED\n⬛🟨⬛⬛⬛🟨⬛  RADIANT\n🟩🟨⬛🟨⬛⬛⬛  ANIMICA",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "God"
+  },
+  {
+    "number": 68,
+    "answer": "TARROMIN",
+    "preview": "⬛⬛⬛⬛⬛🟨⬛⬛  SUPPLIES\n⬛⬛⬛🟨⬛🟨⬛🟨  DEVOURER\n⬛🟩⬛⬛⬛⬛⬛⬛  BACKPACK",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Herb"
+  },
+  {
+    "number": 69,
+    "answer": "RASIAL",
+    "preview": "⬛🟨🟨⬛🟨⬛  CIRCLE\n⬛⬛🟨🟨⬛⬛  POISON\n⬛🟩⬛⬛⬛⬛  CANNON",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Boss"
+  },
+  {
+    "number": 70,
+    "answer": "TUSKA",
+    "preview": "⬛⬛⬛⬛⬛  HEDGE\n⬛⬛⬛⬛⬛  ORDER\n🟨🟨🟨🟩⬛  STAKE\n⬛⬛⬛🟨⬛  ROGUE",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "God"
+  },
+  {
+    "number": 71,
+    "answer": "TORSTOL",
+    "preview": "⬛⬛🟩⬛⬛⬛⬛  BARRIER\n⬛🟨🟨⬛⬛⬛⬛  GLOWING\n⬛⬛⬛⬛🟨⬛🟨  IGNEOUS",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Herb"
+  },
+  {
+    "number": 72,
+    "answer": "AWOWOGEI",
+    "preview": "⬛⬛🟨⬛⬛⬛⬛⬛  STANDARD\n⬛⬛🟨⬛⬛⬛🟩⬛  BRANCHES\n⬛🟨⬛⬛⬛🟨⬛⬛  TELEPORT",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "NPC"
+  },
+  {
+    "number": 73,
+    "answer": "ELVARG",
+    "preview": "🟩⬛⬛⬛🟩⬛  EXPERT\n⬛⬛⬛🟨🟨🟨  UMBRAL\n⬛⬛⬛⬛⬛⬛  CUSTOM",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Dragon"
+  },
+  {
+    "number": 74,
+    "answer": "CRUOR",
+    "preview": "⬛⬛⬛⬛🟩  SPEAR\n⬛⬛⬛🟨⬛  BENCH\n⬛🟨⬛⬛⬛  QUEST\n⬛⬛🟩🟨⬛  AZURE",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "NPC"
+  },
+  {
+    "number": 75,
+    "answer": "IMPLING",
+    "preview": "⬛⬛🟨⬛⬛⬛⬛  CUIRASS\n⬛⬛🟨⬛⬛⬛🟨  TUMEKEN\n⬛⬛🟩🟩🟩⬛⬛  REPLICA",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Creature"
+  },
+  {
+    "number": 76,
+    "answer": "TOADFLAX",
+    "preview": "⬛⬛⬛⬛⬛⬛⬛🟨  ENRICHED\n⬛🟩⬛🟨🟨⬛🟨⬛  PORTABLE\n⬛⬛⬛⬛⬛⬛🟨⬛  SUPERIOR",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Herb"
+  },
+  {
+    "number": 77,
+    "answer": "HELWYR",
+    "preview": "🟨⬛⬛⬛🟨⬛  RAKSHA\n⬛⬛🟩⬛🟨⬛  GOLDEN\n⬛⬛🟨⬛⬛⬛  PARROT",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Boss"
+  },
+  {
+    "number": 78,
+    "answer": "KYATT",
+    "preview": "⬛⬛🟩⬛🟨  FLASK\n🟨⬛🟨⬛⬛  TOKEN\n⬛⬛🟩⬛⬛  SPACE\n⬛⬛⬛⬛⬛  CROWN",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Creature"
+  },
+  {
+    "number": 79,
+    "answer": "ARAXXOR",
+    "preview": "⬛🟨⬛⬛⬛🟩⬛  BALLOON\n⬛⬛🟩🟨⬛⬛⬛  CHAOTIC\n⬛⬛🟩🟨⬛⬛⬛  CHARGED",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Boss"
+  },
+  {
+    "number": 80,
+    "answer": "MENAPHOS",
+    "preview": "🟨⬛🟨⬛🟨⬛⬛⬛  EXPLORER\n⬛⬛🟨🟩⬛⬛🟨⬛  DISASTER\n🟨⬛🟨⬛🟨⬛⬛⬛  ARMCHAIR",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Location"
+  },
+  {
+    "number": 81,
+    "answer": "PERNIX",
+    "preview": "⬛🟩⬛⬛⬛🟨  HELWYR\n⬛⬛⬛🟨⬛🟨  ACTIVE\n⬛⬛⬛⬛⬛⬛  AMLODD",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Armour"
+  },
+  {
+    "number": 82,
+    "answer": "OLDAK",
+    "preview": "⬛🟨⬛⬛⬛  TOWER\n⬛⬛🟨⬛⬛  CHAPS\n⬛🟩🟨⬛⬛  PLAIN\n⬛⬛⬛🟩⬛  HUMAN",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "NPC"
+  },
+  {
+    "number": 83,
+    "answer": "JADINKO",
+    "preview": "⬛🟨⬛⬛🟨🟨⬛  ZILYANA\n⬛⬛🟨⬛⬛🟨🟨  CRIMSON\n⬛🟩⬛⬛⬛⬛⬛  CABBAGE",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Creature"
+  },
+  {
+    "number": 84,
+    "answer": "KALPHITE",
+    "preview": "⬛🟨⬛⬛⬛🟩🟨🟨  MEMORIAL\n⬛🟩⬛⬛🟨⬛⬛⬛  WANDERER\n🟨🟨⬛🟨⬛🟩⬛⬛  THIEVING",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Race"
+  },
+  {
+    "number": 85,
+    "answer": "RANARR",
+    "preview": "🟩🟩⬛⬛⬛🟨  RAKSHA\n⬛⬛🟨⬛⬛⬛  SPADES\n⬛⬛🟨⬛⬛⬛  PLAGUE",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Herb"
+  },
+  {
+    "number": 86,
+    "answer": "SOLAK",
+    "preview": "⬛⬛⬛⬛🟩  CHICK\n🟩🟨🟨⬛⬛  SLAVE\n⬛⬛⬛⬛⬛  PUPPY\n⬛⬛⬛⬛⬛  FRUIT",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Boss"
+  },
+  {
+    "number": 87,
+    "answer": "KHAZARD",
+    "preview": "⬛🟩🟩⬛⬛⬛⬛  PHANTOM\n⬛⬛🟨🟨⬛⬛⬛  STRANGE\n⬛⬛⬛🟨⬛⬛⬛  BINDING",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "NPC"
+  },
+  {
+    "number": 88,
+    "answer": "BONEMEAL",
+    "preview": "🟨🟩🟩⬛⬛⬛⬛⬛  MONKFISH\n⬛🟨🟨⬛⬛🟨⬛🟨  PLATINUM\n⬛⬛⬛🟨🟩⬛⬛🟨  ZYGOMITE",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Item"
+  },
+  {
+    "number": 89,
+    "answer": "DHAROK",
+    "preview": "🟨⬛⬛⬛⬛🟨  HELWYR\n⬛⬛⬛⬛⬛🟨  JUMPER\n🟩⬛⬛⬛⬛⬛  DEVICE",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Boss"
+  },
+  {
+    "number": 90,
+    "answer": "ZANIK",
+    "preview": "⬛🟨⬛⬛⬛  SKULL\n⬛🟩⬛🟨⬛  TASKS\n🟨⬛⬛⬛⬛  NORTH\n⬛⬛⬛⬛⬛  ROGUE",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "NPC"
+  },
+  {
+    "number": 91,
+    "answer": "ZANARIS",
+    "preview": "⬛⬛⬛🟨⬛🟩⬛  PLUSHIE\n⬛⬛⬛🟨⬛⬛⬛  HOTSPOT\n🟨🟩⬛⬛⬛⬛⬛  RAMOKEE",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Location"
+  },
+  {
+    "number": 92,
+    "answer": "SHORTBOW",
+    "preview": "🟨🟨⬛⬛⬛⬛⬛🟨  BRACELET\n🟨⬛🟨⬛⬛🟨🟨⬛  BEHEMOTH\n⬛⬛⬛🟩⬛🟨⬛🟨  ELDRITCH",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Weapon"
+  },
+  {
+    "number": 93,
+    "answer": "BANDOS",
+    "preview": "⬛⬛⬛⬛⬛⬛  LETTER\n🟨⬛⬛⬛⬛⬛  SLIVER\n⬛🟨⬛🟩⬛🟨  GOLDEN",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "God"
+  },
+  {
+    "number": 94,
+    "answer": "LINZA",
+    "preview": "⬛⬛⬛🟨⬛  SHELL\n⬛⬛⬛⬛⬛  EMPTY\n⬛⬛⬛⬛⬛  TETSU\n⬛⬛🟩🟨⬛  RUNIC",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "NPC"
+  },
+  {
+    "number": 95,
+    "answer": "AMASCUT",
+    "preview": "🟨⬛⬛⬛⬛⬛⬛  SOLDIER\n🟩⬛🟩🟨⬛⬛🟩  ADAMANT\n⬛⬛🟨🟨⬛⬛⬛  KITCHEN",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "God"
+  },
+  {
+    "number": 96,
+    "answer": "KANDARIN",
+    "preview": "⬛🟨⬛⬛⬛⬛⬛🟩  SKELETON\n⬛🟨⬛⬛🟩⬛⬛🟨  VILLAGER\n⬛⬛⬛⬛⬛⬛⬛⬛  COMPLETE",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Location"
+  },
+  {
+    "number": 97,
+    "answer": "NOVITE",
+    "preview": "⬛⬛🟨⬛⬛🟩  BUNDLE\n⬛🟨🟨⬛⬛⬛  PIECES\n⬛⬛⬛🟨⬛⬛  ARROWS",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Metal"
+  },
+  {
+    "number": 98,
+    "answer": "TORAG",
+    "preview": "⬛⬛🟨⬛🟨  BEAST\n⬛⬛⬛🟨⬛  WINGS\n⬛⬛🟩🟩⬛  ARRAV\n⬛⬛⬛⬛⬛  SLICE",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Boss"
+  },
+  {
+    "number": 99,
+    "answer": "DRYGORE",
+    "preview": "⬛⬛⬛⬛⬛🟨⬛  CHICKEN\n⬛🟨🟨⬛⬛⬛⬛  KERAPAC\n⬛🟩⬛⬛⬛🟨🟨  TRIMMED",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Weapon"
+  },
+  {
+    "number": 100,
+    "answer": "ROCKTAIL",
+    "preview": "⬛⬛⬛🟨⬛🟩⬛⬛  MAHOGANY\n⬛⬛⬛⬛⬛⬛⬛🟨  DEFENDER\n🟩⬛🟨⬛⬛⬛⬛⬛  REINDEER",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Fish"
+  },
+  {
+    "number": 101,
+    "answer": "KEBBIT",
+    "preview": "⬛⬛⬛⬛🟨⬛  DRAWER\n⬛🟩⬛⬛⬛⬛  GEYSER\n⬛⬛🟨⬛🟩⬛  GUTHIX",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Creature"
+  },
+  {
+    "number": 102,
+    "answer": "JOGRE",
+    "preview": "⬛⬛🟨⬛⬛  STEAM\n⬛🟩⬛⬛⬛  SOULS\n⬛⬛⬛⬛🟩  KNIFE\n⬛⬛⬛⬛⬛  PIZZA",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Monster"
+  },
+  {
+    "number": 103,
+    "answer": "VAMPYRE",
+    "preview": "🟨🟩⬛⬛⬛⬛⬛  RADIANT\n⬛🟨🟨🟨🟨⬛⬛  CERAMIC\n⬛🟨⬛🟨⬛⬛⬛  IMCANDO",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Race"
+  },
+  {
+    "number": 104,
+    "answer": "PARTYHAT",
+    "preview": "⬛⬛🟨⬛⬛🟨🟩⬛  SCABARAS\n⬛⬛🟩⬛⬛🟨⬛🟩  SERGEANT\n⬛🟨⬛🟨⬛⬛⬛🟩  ORNAMENT",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Item"
+  },
+  {
+    "number": 105,
+    "answer": "KYZAJ",
+    "preview": "⬛⬛⬛🟩⬛  DREAM\n⬛⬛⬛⬛⬛  OCULI\n⬛🟨⬛⬛⬛  SANTA\n⬛⬛🟨🟨⬛  DRAKE",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Weapon"
+  },
+  {
+    "number": 106,
+    "answer": "TUMEKEN",
+    "preview": "⬛⬛⬛⬛⬛🟨🟨  GRAVITE\n⬛⬛🟨⬛⬛⬛🟨  OBELISK\n⬛⬛🟩⬛⬛🟩⬛  DAMAGED",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "God"
+  },
+  {
+    "number": 107,
+    "answer": "RUNEFEST",
+    "preview": "⬛🟨⬛🟩🟨🟩⬛⬛  ETHEREAL\n⬛⬛⬛⬛🟨⬛⬛⬛  DOMINION\n⬛⬛🟨🟨⬛⬛⬛🟨  PORTABLE",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Event"
+  },
+  {
+    "number": 108,
+    "answer": "ARIANE",
+    "preview": "⬛⬛🟨⬛🟨⬛  MONKEY\n⬛🟨🟨⬛⬛🟨  WEAPON\n🟩⬛🟨⬛🟨⬛  ACADIA",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "NPC"
+  },
+  {
+    "number": 109,
+    "answer": "LEGIO",
+    "preview": "⬛🟩⬛⬛🟨  METAL\n⬛🟨⬛⬛⬛  CLAWS\n⬛🟨🟨⬛⬛  CLOCK\n⬛⬛🟨🟩⬛  UNLIT",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "Boss"
+  },
+  {
+    "number": 110,
+    "answer": "FARMING",
+    "preview": "⬛⬛⬛⬛⬛🟨⬛  COSTUME\n⬛🟩🟩⬛⬛⬛⬛  WARLORD\n⬛⬛🟩🟨⬛⬛⬛  PERFECT",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Skill"
+  },
+  {
+    "number": 111,
+    "answer": "MOLANISK",
+    "preview": "⬛⬛🟨🟩🟨⬛⬛⬛  YAKAMARU\n⬛🟨⬛🟨⬛⬛⬛🟨  EARMUFFS\n⬛⬛⬛⬛🟩🟩⬛⬛  INFINITY",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Monster"
+  },
+  {
+    "number": 112,
+    "answer": "HERMOD",
+    "preview": "⬛⬛🟨⬛⬛⬛  PIECES\n⬛⬛⬛⬛🟩🟨  CUSTOM\n⬛🟨⬛⬛🟨⬛  AMULET",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Boss"
+  },
+  {
+    "number": 113,
+    "answer": "EBLIS",
+    "preview": "⬛⬛⬛⬛🟩  CHAPS\n⬛⬛⬛⬛🟨  CACHE\n🟨🟨⬛⬛⬛  LINZA\n⬛⬛⬛🟩⬛  CHAIR",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "NPC"
+  },
+  {
+    "number": 114,
+    "answer": "CRONDIS",
+    "preview": "⬛⬛🟨⬛⬛🟩🟨  PYRAMID\n⬛⬛⬛⬛⬛⬛🟨  FEATHER\n⬛⬛🟩⬛🟨🟨⬛  GLOWING",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "God"
+  },
+  {
+    "number": 115,
+    "answer": "MANDRITH",
+    "preview": "⬛⬛⬛🟨⬛🟨🟨⬛  COSMETIC\n⬛⬛⬛⬛⬛🟨🟨⬛  SKELETAL\n⬛⬛🟩🟨🟨⬛⬛⬛  PENTAGON",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "NPC"
+  },
+  {
+    "number": 116,
+    "answer": "ITHELL",
+    "preview": "🟨⬛🟨⬛⬛🟩  TRIBAL\n⬛⬛⬛🟨🟨🟨  SCYTHE\n⬛⬛⬛⬛⬛⬛  BAMBOO",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Clan"
+  },
+  {
+    "number": 117,
+    "answer": "ANKOU",
+    "preview": "⬛⬛⬛⬛⬛  THIRD\n⬛🟨⬛⬛⬛  FAYRE\n⬛⬛⬛🟩⬛  STOOL\n⬛🟨🟨⬛⬛  GUARD",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Monster"
+  },
+  {
+    "number": 118,
+    "answer": "AGILITY",
+    "preview": "🟨⬛🟨⬛🟩🟩⬛  GRAVITE\n⬛⬛🟨⬛🟨⬛⬛  PHANTOM\n⬛⬛⬛⬛🟩⬛🟨  FREEING",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Skill"
+  },
+  {
+    "number": 119,
+    "answer": "GRENWALL",
+    "preview": "⬛⬛🟨⬛⬛⬛⬛🟨  CHAMPION\n⬛⬛⬛⬛⬛🟨🟩🟩  SOULBELL\n⬛🟨🟨⬛⬛⬛⬛🟨  ZAROSIAN",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Creature"
+  },
+  {
+    "number": 120,
+    "answer": "BUNYIP",
+    "preview": "🟩⬛⬛⬛⬛⬛  BOTTOM\n🟩⬛⬛⬛⬛🟨  BAKAMI\n🟨⬛🟨⬛⬛⬛  PRIZED",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Creature"
+  },
+  {
+    "number": 121,
+    "answer": "NIHIL",
+    "preview": "⬛🟨⬛🟨⬛  PLANK\n⬛⬛⬛⬛⬛  STORE\n⬛🟨⬛⬛🟩  ANGEL\n⬛🟩🟨⬛⬛  WINGS",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "Monster"
+  },
+  {
+    "number": 122,
+    "answer": "ENAKHRA",
+    "preview": "🟩⬛⬛⬛🟨🟨⬛  ELEGANT\n⬛🟨⬛⬛⬛⬛🟨  MATTOCK\n⬛⬛⬛⬛⬛⬛⬛  BLOSSOM",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Mahjarrat"
+  },
+  {
+    "number": 123,
+    "answer": "THIEVING",
+    "preview": "⬛⬛⬛🟨🟨🟩⬛⬛  DOMINION\n🟨🟨⬛⬛⬛⬛⬛⬛  ENSOULED\n⬛🟨⬛⬛⬛🟩⬛⬛  MEMORIES",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Skill"
+  },
+  {
+    "number": 124,
+    "answer": "GLAIVE",
+    "preview": "⬛🟨🟩🟨⬛⬛  SEALED\n⬛⬛⬛⬛🟨⬛  MYSTIC\n⬛🟨⬛⬛🟨⬛  BANDIT",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Weapon"
+  },
+  {
+    "number": 125,
+    "answer": "WAIKO",
+    "preview": "⬛⬛🟩⬛⬛  SLIME\n⬛⬛🟨⬛⬛  GHOST\n⬛⬛🟨⬛⬛  BEARD\n⬛🟩⬛⬛⬛  BATTA",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Location"
+  },
+  {
+    "number": 126,
+    "answer": "CANOPIC",
+    "preview": "⬛⬛🟨🟨🟨⬛⬛  RUINOUS\n🟩⬛⬛⬛🟨⬛⬛  CULTIST\n⬛🟨🟩⬛⬛⬛⬛  BINDING",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Item"
+  },
+  {
+    "number": 127,
+    "answer": "GROTWORM",
+    "preview": "⬛⬛⬛⬛⬛🟨🟨⬛  CAULDRON\n🟩⬛⬛🟨⬛⬛⬛⬛  GUARDIAN\n⬛⬛⬛⬛⬛⬛🟩⬛  SAPPHIRE",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Monster"
+  },
+  {
+    "number": 128,
+    "answer": "HAZEEL",
+    "preview": "⬛🟩⬛⬛🟩🟩  PARCEL\n⬛⬛⬛⬛⬛🟨  DIVINE\n⬛⬛🟨⬛🟨⬛  PILLAR",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Mahjarrat"
+  },
+  {
+    "number": 129,
+    "answer": "KLANK",
+    "preview": "🟩⬛⬛🟨⬛  KEBAB\n⬛🟨🟨⬛⬛  SANDY\n⬛⬛⬛⬛🟨  QUEEN\n⬛⬛⬛⬛⬛  POUCH",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "NPC"
+  },
+  {
+    "number": 130,
+    "answer": "MARIMBO",
+    "preview": "🟨⬛⬛⬛🟨⬛🟨  REPLICA\n⬛🟩⬛⬛⬛⬛⬛  HAUNTED\n⬛⬛⬛⬛🟨🟨⬛  GENERAL",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "God"
+  },
+  {
+    "number": 131,
+    "answer": "AQUANITE",
+    "preview": "⬛⬛🟨🟩⬛🟩🟩⬛  FINALITY\n⬛🟨⬛⬛⬛⬛⬛⬛  MUSHROOM\n⬛🟨⬛🟩⬛⬛🟨⬛  HERALDIC",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Monster"
+  },
+  {
+    "number": 132,
+    "answer": "GRAAHK",
+    "preview": "⬛🟨🟩🟨⬛⬛  SHARDS\n⬛⬛⬛⬛🟨⬛  WYVERN\n⬛🟨🟨⬛⬛⬛  BARREL",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Creature"
+  },
+  {
+    "number": 133,
+    "answer": "ACHTO",
+    "preview": "🟩⬛🟨⬛⬛  ALTAR\n⬛🟨⬛⬛⬛  MAGUS\n⬛🟨⬛🟩⬛  ROOTS\n⬛🟨⬛⬛⬛  POWER",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "Armour"
+  },
+  {
+    "number": 134,
+    "answer": "SHANTAY",
+    "preview": "⬛🟩⬛⬛⬛⬛🟨  CHICKEN\n⬛🟨⬛⬛🟨⬛⬛  CABBAGE\n🟩⬛⬛⬛⬛⬛⬛  SEISMIC",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Location"
+  },
+  {
+    "number": 135,
+    "answer": "SMITHING",
+    "preview": "⬛⬛⬛🟨⬛⬛⬛⬛  DELIVERY\n⬛⬛🟨🟩⬛🟨⬛⬛  PENTAGON\n⬛⬛⬛⬛⬛⬛⬛🟨  CAULDRON",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Skill"
+  },
+  {
+    "number": 136,
+    "answer": "KHARID",
+    "preview": "🟨🟨⬛⬛🟩⬛  RABBIT\n⬛⬛⬛⬛⬛⬛  MUSEUM\n🟨⬛🟨⬛⬛⬛  ANIMAL",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Location"
+  },
+  {
+    "number": 137,
+    "answer": "MOGRE",
+    "preview": "⬛⬛⬛🟩⬛  TIARA\n⬛⬛⬛🟨⬛  CHAOS\n🟨🟨⬛⬛⬛  EMPTY\n⬛⬛🟨⬛⬛  BURNT",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Monster"
+  },
+  {
+    "number": 138,
+    "answer": "VENATOR",
+    "preview": "⬛⬛⬛🟨⬛⬛⬛  CULTIST\n⬛🟨⬛⬛⬛⬛🟨  PASSAGE\n⬛🟨⬛⬛⬛🟩🟨  CRIMSON",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Weapon"
+  },
+  {
+    "number": 139,
+    "answer": "UGTHANKI",
+    "preview": "⬛⬛🟨⬛⬛🟩⬛⬛  ELIDINIS\n⬛🟨⬛🟨⬛🟨⬛⬛  ENRICHED\n⬛⬛⬛🟨🟨🟩⬛⬛  SENTINEL",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Creature"
+  },
+  {
+    "number": 140,
+    "answer": "MEILYR",
+    "preview": "⬛⬛🟨⬛⬛🟩  ARMOUR\n⬛🟨🟨⬛🟨🟨  CIRCLE\n⬛🟩⬛⬛⬛⬛  SECOND",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Clan"
+  },
+  {
+    "number": 141,
+    "answer": "MAGIC",
+    "preview": "⬛⬛⬛⬛⬛  TROUT\n🟨⬛⬛⬛🟨  GOLEM\n⬛⬛🟨⬛⬛  SPIKY\n⬛⬛⬛🟩⬛  UNLIT",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "Skill"
+  },
+  {
+    "number": 142,
+    "answer": "IMCANDO",
+    "preview": "⬛🟨🟩⬛⬛⬛⬛  PACKAGE\n⬛⬛🟨⬛⬛⬛⬛  GHOSTLY\n⬛⬛⬛🟩⬛⬛⬛  GREATER",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Race"
+  },
+  {
+    "number": 143,
+    "answer": "CRASSIAN",
+    "preview": "🟨⬛🟨⬛⬛🟨⬛⬛  NECKLACE\n⬛⬛🟨🟨⬛⬛🟨🟨  HERALDIC\n⬛⬛⬛⬛⬛🟩🟨⬛  HELLFIRE",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Race"
+  },
+  {
+    "number": 144,
+    "answer": "RAKSHA",
+    "preview": "🟨🟨⬛⬛⬛⬛  ARMOUR\n🟩🟩⬛⬛⬛⬛  RANGED\n⬛⬛⬛🟨⬛⬛  COOKED",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Boss"
+  },
+  {
+    "number": 145,
+    "answer": "FARUQ",
+    "preview": "⬛⬛🟨⬛⬛  HOUSE\n⬛⬛⬛⬛⬛  GNOME\n🟩⬛🟩⬛⬛  FIRST\n⬛⬛⬛⬛🟨  TETSU",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "NPC"
+  },
+  {
+    "number": 146,
+    "answer": "AVARYSS",
+    "preview": "⬛🟨⬛⬛⬛🟩⬛  BRUTISH\n⬛🟨🟨⬛⬛⬛🟨  HARMONY\n⬛⬛⬛🟨⬛⬛🟨  LOBSTER",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Boss"
+  },
+  {
+    "number": 147,
+    "answer": "STRENGTH",
+    "preview": "⬛⬛🟩⬛⬛⬛⬛🟨  WARDROBE\n🟩🟨⬛⬛⬛⬛🟨🟨  SEEDLING\n⬛⬛⬛🟨🟨⬛⬛🟨  PAINTING",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Skill"
+  },
+  {
+    "number": 148,
+    "answer": "TORTLE",
+    "preview": "⬛🟩⬛⬛⬛🟩  ZOMBIE\n⬛⬛🟨🟨⬛🟨  ASTRAL\n⬛🟨🟨⬛⬛🟩  BRONZE",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Creature"
+  },
+  {
+    "number": 149,
+    "answer": "GORAK",
+    "preview": "🟨⬛⬛⬛⬛  RUNES\n🟩⬛🟨⬛⬛  GIANT\n⬛⬛🟩⬛⬛  SEREN\n⬛🟨⬛⬛⬛  TABLE",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Monster"
+  },
+  {
+    "number": 150,
+    "answer": "FISHING",
+    "preview": "⬛⬛⬛⬛⬛⬛🟨  PAPYRUS\n🟨⬛⬛🟨⬛⬛⬛  HOTSPOT\n⬛⬛⬛🟩⬛⬛⬛  TOKHAAR",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Skill"
+  },
+  {
+    "number": 151,
+    "answer": "RELLEKKA",
+    "preview": "🟩⬛⬛🟨⬛⬛🟨⬛  ROMANCER\n🟨⬛⬛🟨⬛⬛🟨🟨  ENHANCER\n⬛⬛⬛⬛⬛🟨⬛⬛  MOUNTAIN",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Location"
+  },
+  {
+    "number": 152,
+    "answer": "GODBOW",
+    "preview": "⬛🟩🟨🟨⬛⬛  HOODED\n🟨⬛⬛⬛🟨⬛  ORANGE\n⬛⬛🟨⬛⬛⬛  TABLET",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Weapon"
+  },
+  {
+    "number": 153,
+    "answer": "ABYSS",
+    "preview": "🟩⬛⬛⬛⬛  AGENT\n⬛⬛🟨⬛⬛  FRAME\n⬛⬛⬛🟩⬛  FLESH\n⬛⬛🟨⬛🟨  DIARY",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Location"
+  },
+  {
+    "number": 154,
+    "answer": "NAKATRA",
+    "preview": "⬛⬛🟨🟨⬛⬛⬛  CHARGED\n⬛🟨⬛⬛⬛🟨⬛  FREEING\n⬛🟩⬛⬛🟨🟨⬛  JADINKO",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Boss"
+  },
+  {
+    "number": 155,
+    "answer": "AMINISHI",
+    "preview": "🟨⬛⬛⬛⬛🟨⬛⬛  HELLFIRE\n⬛⬛⬛🟩⬛🟨🟨⬛  FOUNTAIN\n⬛🟨⬛⬛🟨🟩⬛⬛  DISEASED",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Location"
+  },
+  {
+    "number": 156,
+    "answer": "ATTACK",
+    "preview": "⬛🟨⬛⬛🟨⬛  MANUAL\n⬛⬛🟩⬛⬛⬛  POTION\n🟨⬛⬛🟨⬛⬛  TORTLE",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Skill"
+  },
+  {
+    "number": 157,
+    "answer": "KAMIL",
+    "preview": "🟨⬛⬛⬛⬛  LEVER\n⬛⬛⬛⬛⬛  HOUSE\n⬛⬛⬛⬛🟩  TROLL\n⬛⬛🟨🟨⬛  SPIKY",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Boss"
+  },
+  {
+    "number": 158,
+    "answer": "GLACYTE",
+    "preview": "⬛⬛⬛🟨⬛⬛⬛  PHOENIX\n🟨🟨⬛⬛⬛⬛⬛  TEMPEST\n🟨⬛🟩⬛⬛🟨⬛  TRAPPER",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Monster"
+  },
+  {
+    "number": 159,
+    "answer": "VELDABAN",
+    "preview": "⬛🟩⬛🟩🟨⬛🟨⬛  SEEDLING\n⬛⬛⬛⬛⬛🟨⬛⬛  PORTRAIT\n⬛⬛⬛⬛⬛⬛🟨⬛  SMITHING",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "NPC"
+  },
+  {
+    "number": 160,
+    "answer": "GOEBIE",
+    "preview": "⬛⬛🟨⬛⬛🟩  PRINCE\n⬛⬛🟩⬛⬛🟩  NEEDLE\n⬛⬛⬛🟨⬛⬛  ARROWS",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Race"
+  },
+  {
+    "number": 161,
+    "answer": "NOMAD",
+    "preview": "⬛⬛⬛⬛⬛  SHELF\n⬛⬛⬛🟩⬛  ARRAV\n⬛🟩⬛⬛⬛  BOLTS\n⬛⬛🟨🟨⬛  SHADE",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "Boss"
+  },
+  {
+    "number": 162,
+    "answer": "DURADEL",
+    "preview": "⬛⬛🟩🟩⬛⬛🟨  PYRAMID\n⬛⬛⬛⬛⬛🟩⬛  KITCHEN\n🟨⬛⬛⬛⬛⬛⬛  LONGBOW",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "NPC"
+  },
+  {
+    "number": 163,
+    "answer": "LUMINITE",
+    "preview": "⬛⬛🟨⬛🟩⬛🟨🟩  AVIANSIE\n⬛⬛⬛🟨⬛⬛🟨⬛  BRANCHES\n⬛🟨⬛⬛⬛⬛⬛⬛  RESEARCH",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Ore"
+  },
+  {
+    "number": 164,
+    "answer": "HUNTER",
+    "preview": "⬛⬛⬛⬛🟩🟩  SLAYER\n⬛🟨⬛⬛⬛⬛  ATTACK\n⬛⬛🟨⬛⬛🟨  DOUBLE",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Skill"
+  },
+  {
+    "number": 165,
+    "answer": "BROAV",
+    "preview": "⬛⬛🟩⬛⬛  SHOES\n⬛🟨⬛⬛⬛  CANDY\n🟨⬛⬛⬛🟨  RETRO\n⬛🟩⬛⬛⬛  DRESS",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Creature"
+  },
+  {
+    "number": 166,
+    "answer": "ISAFDAR",
+    "preview": "⬛🟨⬛🟨⬛⬛⬛  KATAGON\n⬛⬛🟨⬛⬛⬛⬛  COSTUME\n⬛🟨⬛⬛🟨⬛🟩  WARRIOR",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Location"
+  },
+  {
+    "number": 167,
+    "answer": "SABATONS",
+    "preview": "🟨🟩⬛⬛⬛🟨⬛⬛  BACKPACK\n🟨⬛⬛⬛⬛⬛⬛⬛  OVERRIDE\n🟩⬛⬛⬛⬛🟨🟨⬛  SCIMITAR",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Armour"
+  },
+  {
+    "number": 168,
+    "answer": "OZIACH",
+    "preview": "⬛🟨⬛⬛⬛⬛  BATTLE\n⬛🟨🟩⬛⬛⬛  POISON\n⬛⬛🟩⬛⬛⬛  RUINED",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "NPC"
+  },
+  {
+    "number": 169,
+    "answer": "PAWYA",
+    "preview": "⬛⬛⬛⬛⬛  THREE\n⬛🟩⬛⬛🟩  SANTA\n⬛⬛⬛⬛⬛  ELITE\n⬛⬛⬛⬛🟨  BUNNY",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Creature"
+  },
+  {
+    "number": 170,
+    "answer": "LARUPIA",
+    "preview": "⬛🟩⬛⬛🟨🟩⬛  JAVELIN\n⬛🟨⬛⬛⬛🟩⬛  CRONDIS\n⬛⬛⬛⬛🟨🟨⬛  VETERAN",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Creature"
+  },
+  {
+    "number": 171,
+    "answer": "GOUTWEED",
+    "preview": "⬛⬛⬛⬛🟨🟩🟩⬛  REINDEER\n⬛⬛🟨🟨⬛⬛⬛⬛  ARTEFACT\n⬛🟨⬛🟩🟨⬛⬛⬛  TECTONIC",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Herb"
+  },
+  {
+    "number": 172,
+    "answer": "MASUTA",
+    "preview": "🟨⬛🟨⬛⬛⬛  SHADOW\n⬛🟩🟩🟨⬛⬛  CASTLE\n⬛⬛⬛⬛⬛⬛  KILLER",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Boss"
+  },
+  {
+    "number": 173,
+    "answer": "SPRIA",
+    "preview": "⬛⬛⬛⬛🟨  BOOTS\n⬛⬛⬛⬛🟨  FOCUS\n⬛🟨⬛⬛⬛  VAULT\n⬛⬛🟩🟨⬛  MURAL",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "NPC"
+  },
+  {
+    "number": 174,
+    "answer": "AKRISAE",
+    "preview": "⬛🟨⬛🟨⬛⬛⬛  OSSEOUS\n⬛🟨⬛⬛⬛⬛⬛  MAMMOTH\n🟩⬛⬛🟨🟨⬛⬛  APMEKEN",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "NPC"
+  },
+  {
+    "number": 175,
+    "answer": "SUNSPEAR",
+    "preview": "⬛🟨🟨⬛⬛⬛⬛⬛  WEREWOLF\n⬛🟩⬛🟨⬛⬛🟩🟨  GUARDIAN\n🟨⬛⬛⬛⬛🟨⬛⬛  ROCKTAIL",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Weapon"
+  },
+  {
+    "number": 176,
+    "answer": "EADGAR",
+    "preview": "⬛⬛⬛⬛⬛⬛  SUPPLY\n🟩⬛⬛⬛🟨⬛  EFFIGY\n🟨⬛⬛⬛⬛⬛  GOBLIN",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "NPC"
+  },
+  {
+    "number": 177,
+    "answer": "FUMUS",
+    "preview": "⬛⬛⬛⬛🟩  GLASS\n🟨⬛⬛⬛⬛  SIGIL\n⬛⬛⬛⬛⬛  ROCKY\n⬛⬛🟨⬛⬛  HEFIN",
+    "difficulty": "nerd",
+    "letters": 5,
+    "hint": "Boss"
+  },
+  {
+    "number": 178,
+    "answer": "CROESUS",
+    "preview": "🟨⬛⬛🟨⬛🟩⬛  SANCTUM\n⬛⬛⬛⬛⬛🟨🟨  VAMPYRE\n⬛🟩⬛⬛⬛🟨⬛  TRAPPER",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Boss"
+  },
+  {
+    "number": 179,
+    "answer": "VYRELORD",
+    "preview": "🟨⬛🟨🟩⬛⬛⬛⬛  REVENANT\n⬛⬛🟩🟨⬛⬛⬛⬛  THROWING\n⬛🟨🟨⬛⬛⬛🟩⬛  PRESSURE",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Monster"
+  },
+  {
+    "number": 180,
+    "answer": "SLAYER",
+    "preview": "⬛🟨⬛⬛⬛⬛  GROUND\n🟩⬛🟩⬛⬛⬛  SHAMAN\n🟨⬛⬛⬛⬛⬛  LIVING",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Skill"
+  },
+  {
+    "number": 181,
+    "answer": "HYDRA",
+    "preview": "⬛⬛🟨⬛⬛  STACK\n⬛🟨🟨⬛🟨  PARTY\n⬛⬛⬛⬛🟨  FLOOR\n⬛⬛🟨🟩⬛  SPARE",
+    "difficulty": "normal",
+    "letters": 5,
+    "hint": "Monster"
+  },
+  {
+    "number": 182,
+    "answer": "COOKING",
+    "preview": "⬛⬛⬛⬛⬛⬛⬛  MYSTERY\n⬛⬛⬛🟨⬛🟩⬛  ELEGANT\n🟨⬛⬛⬛🟨🟨🟨  KATAGON",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Skill"
+  },
+  {
+    "number": 183,
+    "answer": "BRASSICA",
+    "preview": "🟨🟩⬛⬛⬛⬛⬛⬛  ARDOUGNE\n🟨🟨⬛⬛⬛🟩🟨⬛  SAPPHIRE\n⬛⬛⬛⬛⬛🟩⬛⬛  MONOLITH",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "God"
+  },
+  {
+    "number": 184,
+    "answer": "AMLODD",
+    "preview": "⬛🟨🟨⬛⬛⬛  CADARN\n⬛🟨🟩⬛⬛⬛  FALLEN\n⬛🟨⬛⬛⬛⬛  BANANA",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Clan"
+  },
+  {
+    "number": 185,
+    "answer": "CALQUAT",
+    "preview": "🟨⬛⬛🟨⬛🟨⬛  AGILITY\n⬛⬛⬛🟨⬛⬛⬛  IMPLING\n⬛🟩⬛🟨⬛⬛⬛  SAPLING",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Plant"
+  },
+  {
+    "number": 186,
+    "answer": "CAVEFISH",
+    "preview": "⬛🟨⬛⬛🟨🟨⬛⬛  DINOSAUR\n⬛⬛⬛🟩⬛⬛⬛🟨  WEREWOLF\n⬛⬛🟨⬛🟨🟨⬛⬛  TZEKHAAR",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Fish"
+  },
+  {
+    "number": 187,
+    "answer": "MINING",
+    "preview": "⬛⬛🟨⬛⬛⬛  SYMBOL\n⬛⬛⬛⬛🟨⬛  RABBIT\n⬛⬛⬛🟩⬛⬛  DEVICE",
+    "difficulty": "normal",
+    "letters": 6,
+    "hint": "Skill"
+  },
+  {
+    "number": 188,
+    "answer": "ESSLING",
+    "preview": "🟨⬛⬛🟨⬛🟨⬛  GHOSTLY\n⬛⬛⬛⬛⬛🟩⬛  HARMONY\n⬛⬛🟨⬛⬛⬛⬛  FALADOR",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Creature"
+  },
+  {
+    "number": 189,
+    "answer": "FRACTITE",
+    "preview": "⬛🟨🟨⬛⬛⬛⬛🟨  DEFENDER\n⬛🟩🟨⬛🟨🟨⬛⬛  PRINCESS\n🟨⬛⬛⬛⬛⬛🟩🟩  COMPLETE",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Metal"
+  },
+  {
+    "number": 190,
+    "answer": "NARDAH",
+    "preview": "⬛🟩⬛🟨⬛⬛  BATHUS\n⬛🟩🟨⬛⬛🟨  BANNER\n⬛⬛🟩⬛⬛⬛  CIRCUS",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Location"
+  },
+  {
+    "number": 191,
+    "answer": "AVANTOE",
+    "preview": "⬛⬛⬛🟩⬛⬛⬛  CRUNCHY\n⬛⬛🟨⬛🟨⬛⬛  SHELVES\n⬛⬛🟨⬛🟨⬛⬛  KHOPESH",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Herb"
+  },
+  {
+    "number": 192,
+    "answer": "TZEKHAAR",
+    "preview": "⬛🟨⬛⬛⬛⬛⬛🟨  SANGUINE\n⬛⬛⬛⬛⬛⬛🟨⬛  GODSWORD\n⬛🟨🟨⬛⬛🟩🟨⬛  YAKAMARU",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Race"
+  },
+  {
+    "number": 193,
+    "answer": "GORVEK",
+    "preview": "🟨⬛🟨⬛🟩⬛  VIOLET\n⬛⬛⬛⬛🟨⬛  WILLOW\n⬛⬛⬛⬛⬛⬛  PLINTH",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Boss"
+  },
+  {
+    "number": 194,
+    "answer": "HAUBERK",
+    "preview": "⬛⬛🟨🟨⬛🟨⬛  DWARVEN\n⬛⬛⬛⬛⬛🟨⬛  SNOWMAN\n🟨⬛⬛⬛⬛🟩⬛  UNICORN",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Armour"
+  },
+  {
+    "number": 195,
+    "answer": "CHAELDAR",
+    "preview": "⬛⬛🟨⬛🟨⬛⬛🟨  IORWERTH\n⬛🟨🟨⬛⬛⬛⬛⬛  PRESSURE\n⬛🟩🟨⬛⬛⬛⬛⬛  THROWING",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "NPC"
+  },
+  {
+    "number": 196,
+    "answer": "ARBUCK",
+    "preview": "⬛⬛⬛🟨⬛⬛  MONKEY\n🟨🟩🟨⬛🟩⬛  BRANCH\n⬛⬛⬛⬛🟨⬛  MEDIUM",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Herb"
+  },
+  {
+    "number": 197,
+    "answer": "CUIRASS",
+    "preview": "⬛🟨⬛⬛⬛🟨⬛  MATTOCK\n🟩⬛⬛🟩🟨⬛⬛  CORRUPT\n⬛🟨⬛⬛⬛⬛⬛  DRYGORE",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Armour"
+  },
+  {
+    "number": 198,
+    "answer": "SCABARAS",
+    "preview": "⬛⬛⬛🟨⬛⬛⬛🟩  MENAPHOS\n⬛⬛⬛⬛⬛⬛⬛🟩  ELIDINIS\n🟨⬛⬛⬛⬛🟨⬛⬛  REVENANT",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "God"
+  },
+  {
+    "number": 199,
+    "answer": "DRAKAN",
+    "preview": "⬛🟨⬛🟩⬛⬛  JACKET\n⬛⬛⬛🟨🟨🟨  WIZARD\n🟨⬛⬛⬛⬛⬛  NOVITE",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "NPC"
+  },
+  {
+    "number": 200,
+    "answer": "ASHDALE",
+    "preview": "🟩⬛⬛🟨⬛⬛⬛  ABILITY\n⬛🟨⬛⬛⬛⬛⬛  WARRIOR\n🟨⬛⬛🟨⬛⬛⬛  SIRENIC",
+    "difficulty": "nerd",
+    "letters": 7,
+    "hint": "Location"
+  },
+  {
+    "number": 201,
+    "answer": "MARMAROS",
+    "preview": "⬛⬛⬛⬛🟨⬛🟨⬛  INFERNAL\n⬛🟩⬛⬛🟨⬛⬛🟩  BALLOONS\n⬛🟨⬛🟨⬛⬛🟨⬛  CREATURE",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Metal"
+  },
+  {
+    "number": 202,
+    "answer": "OOMLIE",
+    "preview": "🟩⬛⬛⬛🟨⬛  OCCULT\n⬛⬛⬛⬛🟩⬛  GUTHIX\n⬛⬛⬛⬛🟨⬛  RAPTOR",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Creature"
+  },
+  {
+    "number": 203,
+    "answer": "DRAYNOR",
+    "preview": "⬛🟩⬛🟨⬛⬛🟨  CRUNCHY\n🟨⬛⬛⬛⬛⬛🟨  APMEKEN\n⬛🟩⬛🟨⬛⬛🟩  GREATER",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Location"
+  },
+  {
+    "number": 204,
+    "answer": "CRAFTING",
+    "preview": "⬛⬛⬛⬛🟨⬛⬛⬛  MUSHROOM\n⬛🟨🟩🟨⬛⬛🟨⬛  STANDARD\n⬛🟨🟨⬛🟨🟨⬛⬛  ENFORCER",
+    "difficulty": "normal",
+    "letters": 8,
+    "hint": "Skill"
+  },
+  {
+    "number": 205,
+    "answer": "ARAXXI",
+    "preview": "⬛⬛🟨⬛⬛🟨  MEILYR\n⬛🟩🟩⬛⬛⬛  DRAWER\n⬛🟨🟨⬛⬛⬛  MARBLE",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Boss"
+  },
+  {
+    "number": 206,
+    "answer": "MATTOCK",
+    "preview": "⬛⬛🟨⬛⬛⬛⬛  DRAWERS\n⬛🟨⬛🟩⬛⬛🟨  PORTENT\n⬛🟩⬛🟨⬛⬛⬛  FARMING",
+    "difficulty": "normal",
+    "letters": 7,
+    "hint": "Tool"
+  },
+  {
+    "number": 207,
+    "answer": "PYRELORD",
+    "preview": "⬛🟩⬛🟨⬛⬛⬛🟨  ZYGOMITE\n⬛🟨🟨⬛⬛⬛⬛⬛  COLOSSUS\n⬛🟨🟩⬛⬛⬛⬛🟨  WORKSHOP",
+    "difficulty": "nerd",
+    "letters": 8,
+    "hint": "Monster"
+  },
+  {
+    "number": 208,
+    "answer": "TUROTH",
+    "preview": "⬛⬛⬛⬛⬛🟨  BASKET\n⬛⬛🟩⬛⬛⬛  FARMER\n🟩⬛⬛⬛⬛🟨  TABLET",
+    "difficulty": "nerd",
+    "letters": 6,
+    "hint": "Monster"
+  }
+]

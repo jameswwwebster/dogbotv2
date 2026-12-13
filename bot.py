@@ -46,6 +46,7 @@ GIVEAWAYS_FILE         = _f("giveaways")
 QUESTION_TRACKING_FILE = _f("question_tracking")
 REACTION_ROLES_FILE    = _f("reaction_roles")
 BATTLE_PETS_FILE       = _f("battle_pets")
+DOGGLE_FILE            = os.path.join(_DIR, "doggle_boards.json")
 
 QUESTION_REACTION_WINDOW = 24 * 60 * 60  # seconds
 
@@ -111,6 +112,24 @@ def save_questions(data):
         json.dump(data, f, indent=4)
     _questions_cache = data
     _questions_mtime = os.path.getmtime(QUESTIONS_FILE)
+
+
+def load_doggle_boards():
+    if not os.path.exists(DOGGLE_FILE):
+        return []
+    with open(DOGGLE_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+async def _post_doggle(channel, board):
+    diff_label = "Nerd" if board.get("difficulty") == "nerd" else "Normal"
+    header = (
+        f"🐕 **DOGGLE #{board['number']}** 🐕\n"
+        f"**Difficulty:** {diff_label}  |  **Letters:** {board['letters']}  |  **Category:** {board['hint']}\n\n"
+        f"{board['preview']}\n\n"
+        f"What RS word was guessed? 🎯  ||{board['answer']}||"
+    )
+    await channel.send(header)
 
 
 def load_question_tracking():
@@ -896,6 +915,27 @@ async def check_reminders():
                 "are automatically entered into our bimonthly **Bond giveaway**?"
             )
 
+    # Weekly Doggle every Sunday
+    if features.get("doggle_enabled") and now.weekday() == 6 and "doggle" not in _reminders_sent:
+        try:
+            dg_h, dg_m = map(int, features.get("doggle_time", "10:00").split(":"))
+        except Exception:
+            dg_h, dg_m = 10, 0
+        if now.hour == dg_h and now.minute == dg_m:
+            _reminders_sent["doggle"] = True
+            try:
+                dg_ch_id = int(features.get("doggle_channel", 0))
+                dg_channel = bot.get_channel(dg_ch_id) or await bot.fetch_channel(dg_ch_id)
+                boards = load_doggle_boards()
+                if boards:
+                    idx = int(features.get("doggle_board_index", 0)) % len(boards)
+                    board = boards[idx]
+                    await _post_doggle(dg_channel, board)
+                    features["doggle_board_index"] = (idx + 1) % len(boards)
+                    save_features(features)
+            except Exception as e:
+                print(f"[Doggle] Failed to post: {e}")
+
     # Daily booster giveaway eligible-list refresh at 13:55 UTC
     if features.get("booster_giveaway_enabled") and now.hour == 13 and now.minute == 55 and "booster_refresh" not in _reminders_sent:
         _reminders_sent["booster_refresh"] = True
@@ -1065,6 +1105,37 @@ async def on_ready():
                         print("[DailyQuestion] Catch-up: posted missed question on startup.")
                     else:
                         print("[DailyQuestion] Catch-up: question already posted today — skipping.")
+
+    # Sunday Doggle catch-up: post if missed while bot was down
+    _dg_feats = load_features()
+    if _dg_feats.get("doggle_enabled") and _dg_feats.get("doggle_channel"):
+        _dg_now = datetime.now(timezone.utc) + timedelta(hours=_dg_feats.get("gmt_offset", 0))
+        if _dg_now.weekday() == 6:  # Sunday
+            try:
+                _dg_h, _dg_m = map(int, _dg_feats.get("doggle_time", "10:00").split(":"))
+            except Exception:
+                _dg_h, _dg_m = 10, 0
+            _dg_sched_dt = _dg_now.replace(hour=_dg_h, minute=_dg_m, second=0, microsecond=0)
+            if _dg_now >= _dg_sched_dt:
+                try:
+                    _dg_ch_id = int(_dg_feats.get("doggle_channel", 0))
+                    _dg_ch = bot.get_channel(_dg_ch_id) or await bot.fetch_channel(_dg_ch_id)
+                    _dg_already = False
+                    _dg_after = _dg_sched_dt.astimezone(timezone.utc)
+                    async for _hm in _dg_ch.history(after=_dg_after, limit=50):
+                        if _hm.author == bot.user and "DOGGLE" in _hm.content:
+                            _dg_already = True
+                            break
+                    if not _dg_already:
+                        _dg_boards = load_doggle_boards()
+                        if _dg_boards:
+                            _dg_idx = int(_dg_feats.get("doggle_board_index", 0)) % len(_dg_boards)
+                            await _post_doggle(_dg_ch, _dg_boards[_dg_idx])
+                            _dg_feats["doggle_board_index"] = (_dg_idx + 1) % len(_dg_boards)
+                            save_features(_dg_feats)
+                            print("[Doggle] Catch-up: posted missed Sunday Doggle on startup.")
+                except Exception as e:
+                    print(f"[Doggle] Catch-up failed: {e}")
 
     # Battle of the Pets: reattach if one is stored
     await _reattach_battle_pets()
@@ -1849,6 +1920,35 @@ async def giveawaypick_cmd(ctx, message_id: int = None):
         f"🎉 **(Late announcement)** Congratulations {winner.mention}! You won {prize_txt}!"
     )
     await ctx.send(f"✅ Winner announced: **{winner.display_name}** ({len(entrants)} entrants)")
+
+
+@bot.command(name="doggle")
+async def doggle_cmd(ctx):
+    """Force-post the next Doggle board. Mod only."""
+    if not (has_mod_role(ctx.author) or ctx.author.guild_permissions.administrator):
+        await ctx.send("❌ You need the mod role or administrator permission to use this.")
+        return
+    feats = load_features()
+    boards = load_doggle_boards()
+    if not boards:
+        await ctx.send("❌ No Doggle boards found (doggle_boards.json missing or empty).")
+        return
+    dg_ch_id = int(feats.get("doggle_channel", 0))
+    if not dg_ch_id:
+        await ctx.send("❌ No Doggle channel configured. Set `doggle_channel` in features.")
+        return
+    try:
+        dg_channel = bot.get_channel(dg_ch_id) or await bot.fetch_channel(dg_ch_id)
+    except Exception as e:
+        await ctx.send(f"❌ Could not find Doggle channel: {e}")
+        return
+    idx = int(feats.get("doggle_board_index", 0)) % len(boards)
+    board = boards[idx]
+    await _post_doggle(dg_channel, board)
+    feats["doggle_board_index"] = (idx + 1) % len(boards)
+    save_features(feats)
+    if dg_channel != ctx.channel:
+        await ctx.send(f"✅ Doggle #{board['number']} posted in {dg_channel.mention}!")
 
 
 @bot.command(name="boosterpick")
