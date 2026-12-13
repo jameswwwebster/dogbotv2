@@ -90,6 +90,11 @@ def load_features():
     return data
 
 
+def save_features(data):
+    with open(FEATURES_FILE, "w") as f:
+        json.dump(data, f, indent=4)
+
+
 _questions_cache = None
 _questions_mtime = 0.0
 
