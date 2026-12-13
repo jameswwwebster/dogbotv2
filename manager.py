@@ -1345,7 +1345,52 @@ class ManagerApp(tk.Tk):
         btn(bf2, "▶ Start Battle", GREEN, self._start_battle_pets ).pack(side="left", expand=True, fill="x", padx=(0, 4))
         btn(bf2, "✖ Cancel Battle", RED,  self._cancel_battle_pets).pack(side="left", expand=True, fill="x", padx=(4, 0))
 
+        # ── Doggle Sunday ─────────────────────────────────────────────────────
+        tk.Frame(p, bg=GREY, height=1).pack(fill="x", padx=20, pady=(12, 6))
+
+        feats_dg = load_features()
+        self._doggle_enabled_var = tk.BooleanVar(value=feats_dg.get("doggle_enabled", False))
+        self._doggle_ch_var      = tk.StringVar(value=str(feats_dg.get("doggle_channel", "")))
+        self._doggle_time_var    = tk.StringVar(value=feats_dg.get("doggle_time", "10:00"))
+        self._doggle_idx_var     = tk.StringVar(value=str(feats_dg.get("doggle_board_index", 0)))
+        for v in (self._doggle_ch_var, self._doggle_time_var, self._doggle_idx_var):
+            v.trace_add("write", self._save_doggle)
+
+        card3 = tk.Frame(p, bg=BG_CARD)
+        card3.pack(padx=20, pady=6, fill="x")
+
+        hdr3 = tk.Frame(card3, bg=BG_CARD)
+        hdr3.pack(fill="x", padx=12, pady=(8, 4))
+        tk.Label(hdr3, text="🐕 Doggle Sunday", bg=BG_CARD, fg=FG,
+                 font=("Segoe UI", 11, "bold")).pack(side="left")
+        tk.Checkbutton(hdr3, variable=self._doggle_enabled_var, bg=BG_CARD,
+                       activebackground=BG_CARD, command=self._save_doggle).pack(side="right")
+
+        tk.Label(card3,
+                 text="Posts the next Doggle board every Sunday at the set time.\n"
+                      "Use !doggle in Discord to force-post at any time.",
+                 bg=BG_CARD, fg=FG_DIM, font=("Segoe UI", 9),
+                 justify="left", anchor="w").pack(fill="x", padx=12, pady=(0, 8))
+
+        row3 = field_row(card3, ["Channel ID", "Time (HH:MM, local)", "Next board #"], [3, 1, 1])
+        inp(row3, self._doggle_ch_var  ).grid(row=1, column=0, padx=(0, 4), sticky="ew")
+        inp(row3, self._doggle_time_var).grid(row=1, column=1, padx=(4, 4), sticky="ew")
+        inp(row3, self._doggle_idx_var ).grid(row=1, column=2, padx=(4, 0), sticky="ew")
+        tk.Frame(card3, bg=BG_CARD, height=8).pack()
+
         btn(p, "Save & Deploy", GREEN, self.deploy).pack(padx=20, pady=(12, 6), fill="x")
+
+    def _save_doggle(self, *_):
+        d = load_features()
+        d["doggle_enabled"] = self._doggle_enabled_var.get()
+        try:    d["doggle_channel"] = int(self._doggle_ch_var.get().strip())
+        except ValueError: pass
+        t = self._doggle_time_var.get().strip()
+        if t:   d["doggle_time"] = t
+        try:    d["doggle_board_index"] = int(self._doggle_idx_var.get().strip())
+        except ValueError: pass
+        save_features(d)
+        self.set_status("Saved. Deploy to apply.")
 
     def _save_trivia(self, *_):
         d = load_features()
