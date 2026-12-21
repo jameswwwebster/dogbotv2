@@ -781,7 +781,7 @@ async def _run_community_check():
         member = guild.get_member(int(uid))
         if not member or member.bot or role in member.roles:
             continue
-        if member.timed_out_until and member.timed_out_until > now:
+        if member.communication_disabled_until and member.communication_disabled_until > now:
             continue
         _, _, ok = _community_progress(member, feats)
         if not ok:
@@ -2128,7 +2128,7 @@ async def communitydebug_cmd(ctx, member: discord.Member = None):
     stats, th, ok = _community_progress(member, feats)
     lines.append(f"\n**{member.display_name}** — has role: {'✅' if role and role in member.roles else '❌'}"
                  f" · granted flag: {'yes' if activity.get(str(member.id), {}).get('granted') else 'no'}"
-                 f" · timed out: {'yes' if member.timed_out_until else 'no'}")
+                 f" · timed out: {'yes' if member.communication_disabled_until else 'no'}")
     for k, label in (("active_days", "Active days"), ("msgs", "Messages"), ("reacts", "Reactions")):
         lines.append(f"{'✅' if stats[k] >= th[k] else '⬜'} {label}: {stats[k]}/{th[k]}")
     lines.append(f"Would be promoted at next check: {'✅' if ok else '❌'}")
