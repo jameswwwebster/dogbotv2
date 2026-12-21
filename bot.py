@@ -2100,6 +2100,41 @@ async def progress_cmd(ctx):
     await ctx.send("\n".join(lines))
 
 
+@bot.command(name="communitydebug")
+async def communitydebug_cmd(ctx, member: discord.Member = None):
+    """Mod only. Usage: !communitydebug [@member]"""
+    if not (has_mod_role(ctx.author) or ctx.author.guild_permissions.administrator):
+        await ctx.send("❌ You need the mod role or administrator permission to use this.")
+        return
+    feats = load_features()
+    member = member or ctx.author
+    role_name = feats.get("community_role", "Community member")
+    role = discord.utils.get(ctx.guild.roles, name=role_name)
+    me = ctx.guild.me
+    log_id = int(feats.get("community_log_channel", 0) or 0)
+    activity = _load_activity()
+    lines = ["**🌟 Community Debug**"]
+    lines.append(f"Server ID: `{SERVER_ID}` {'✅' if SERVER_ID == 'rs' else '❌ (only active on rs)'}")
+    lines.append(f"Enabled: {'✅' if feats.get('community_enabled') else '❌'}")
+    if role:
+        can_assign = me.top_role > role and me.guild_permissions.manage_roles
+        lines.append(f"Role `{role_name}`: ✅ found, bot can assign: {'✅' if can_assign else '❌ (move DogBot role above it / needs Manage Roles)'}")
+    else:
+        lines.append(f"Role `{role_name}`: ❌ NOT FOUND")
+    lines.append(f"Log channel `{log_id}`: {'✅' if log_id and bot.get_channel(log_id) else '❌ not found'}")
+    lines.append(f"Doggle/reaction channel: `{feats.get('doggle_channel')}`")
+    lines.append(f"Tracked users: {len(activity)} · already granted: {sum(1 for d in activity.values() if d.get('granted'))}")
+    lines.append(f"Unsaved changes in memory: {'yes' if _activity_dirty else 'no'}")
+    stats, th, ok = _community_progress(member, feats)
+    lines.append(f"\n**{member.display_name}** — has role: {'✅' if role and role in member.roles else '❌'}"
+                 f" · granted flag: {'yes' if activity.get(str(member.id), {}).get('granted') else 'no'}"
+                 f" · timed out: {'yes' if member.timed_out_until else 'no'}")
+    for k, label in (("active_days", "Active days"), ("msgs", "Messages"), ("reacts", "Reactions")):
+        lines.append(f"{'✅' if stats[k] >= th[k] else '⬜'} {label}: {stats[k]}/{th[k]}")
+    lines.append(f"Would be promoted at next check: {'✅' if ok else '❌'}")
+    await ctx.send("\n".join(lines))
+
+
 @bot.command(name="doggle")
 async def doggle_cmd(ctx):
     """Force-post the next Doggle board. Mod only."""
