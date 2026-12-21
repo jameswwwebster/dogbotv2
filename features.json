@@ -24,5 +24,12 @@
     "doggle_enabled": true,
     "doggle_channel": 1581646585958502450,
     "doggle_time": "10:00",
-    "doggle_board_index": 0
+    "doggle_board_index": 0,
+    "community_enabled": false,
+    "community_role": "Community member",
+    "community_log_channel": 473211044307664907,
+    "community_min_days_in_server": 7,
+    "community_min_active_days": 5,
+    "community_min_messages": 30,
+    "community_min_reactions": 3
 }

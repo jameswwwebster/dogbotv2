@@ -47,6 +47,7 @@ QUESTION_TRACKING_FILE = _f("question_tracking")
 REACTION_ROLES_FILE    = _f("reaction_roles")
 BATTLE_PETS_FILE       = _f("battle_pets")
 DOGGLE_FILE            = os.path.join(_DIR, "doggle_boards.json")
+ACTIVITY_FILE          = _f("activity")
 
 QUESTION_REACTION_WINDOW = 24 * 60 * 60  # seconds
 
@@ -693,6 +694,140 @@ def _push_scores_to_github_locked():
         print(f"[Scores] Push failed: {e}")
 
 
+_activity = None
+_activity_dirty = False
+_last_activity_save = 0.0
+_last_activity_push = 0.0
+ACTIVITY_DAYS_KEPT = 60
+
+
+def _load_activity():
+    global _activity
+    if _activity is None:
+        try:
+            with open(ACTIVITY_FILE, "r", encoding="utf-8") as f:
+                _activity = json.load(f)
+        except Exception:
+            _activity = {}
+    return _activity
+
+
+def _save_activity():
+    global _activity_dirty, _last_activity_save
+    with open(ACTIVITY_FILE, "w", encoding="utf-8") as f:
+        json.dump(_load_activity(), f)
+    _activity_dirty = False
+    _last_activity_save = time.time()
+
+
+def _track_activity(user_id, kind):
+    """kind: 'msgs' or 'reacts'. Only active on the RS server."""
+    global _activity_dirty
+    if SERVER_ID != "rs":
+        return
+    offset = load_features().get("gmt_offset", 0)
+    today = (datetime.now(timezone.utc) + timedelta(hours=offset)).strftime("%Y-%m-%d")
+    d = _load_activity().setdefault(str(user_id), {"days": [], "msgs": 0, "reacts": 0})
+    d[kind] = d.get(kind, 0) + 1
+    if today not in d["days"]:
+        d["days"].append(today)
+        d["days"] = d["days"][-ACTIVITY_DAYS_KEPT:]
+    _activity_dirty = True
+
+
+def _community_thresholds(feats):
+    return {
+        "days_in_server": int(feats.get("community_min_days_in_server", 7)),
+        "active_days":    int(feats.get("community_min_active_days", 5)),
+        "msgs":           int(feats.get("community_min_messages", 30)),
+        "reacts":         int(feats.get("community_min_reactions", 3)),
+    }
+
+
+def _community_progress(member, feats):
+    """Returns (stats, thresholds, all_met)."""
+    th = _community_thresholds(feats)
+    d = _load_activity().get(str(member.id), {})
+    joined = member.joined_at
+    days_in = (datetime.now(timezone.utc) - joined).days if joined else 0
+    stats = {
+        "days_in_server": days_in,
+        "active_days":    len(d.get("days", [])),
+        "msgs":           d.get("msgs", 0),
+        "reacts":         d.get("reacts", 0),
+    }
+    return stats, th, all(stats[k] >= th[k] for k in th)
+
+
+async def _run_community_check():
+    feats = load_features()
+    if SERVER_ID != "rs" or not feats.get("community_enabled"):
+        return
+    guild = bot.get_guild(GUILD_ID) if GUILD_ID else (bot.guilds[0] if bot.guilds else None)
+    if not guild:
+        return
+    role = discord.utils.get(guild.roles, name=feats.get("community_role", "Community member"))
+    if not role:
+        print("[Community] Role not found — create it in the server first.")
+        return
+    log_ch = None
+    log_id = int(feats.get("community_log_channel", 0) or 0)
+    if log_id:
+        try:
+            log_ch = bot.get_channel(log_id) or await bot.fetch_channel(log_id)
+        except Exception:
+            pass
+    now = datetime.now(timezone.utc)
+    activity = _load_activity()
+    for uid, d in list(activity.items()):
+        if d.get("granted"):
+            continue
+        member = guild.get_member(int(uid))
+        if not member or member.bot or role in member.roles:
+            continue
+        if member.timed_out_until and member.timed_out_until > now:
+            continue
+        _, _, ok = _community_progress(member, feats)
+        if not ok:
+            continue
+        try:
+            await member.add_roles(role, reason="Community member: activity thresholds reached")
+        except discord.Forbidden:
+            print(f"[Community] Can't assign role to {member} — check role hierarchy.")
+            continue
+        d["granted"] = True
+        _save_activity()
+        if log_ch:
+            await log_ch.send(f"🌟 {member.mention} earned **{role.name}** through activity. "
+                              f"Remove the role manually if this was a mistake — the bot won't re-grant it.")
+
+
+def _push_activity_to_github():
+    global _last_activity_push
+    token = os.getenv("GITHUB_TOKEN")
+    if not token:
+        return
+    with _git_lock():
+        try:
+            remote = subprocess.run(["git", "remote", "get-url", "origin"],
+                                    capture_output=True, text=True, check=True).stdout.strip()
+            if not remote.startswith("https://"):
+                return
+            authed = remote.replace("https://", f"https://{token}@")
+            subprocess.run(["git", "config", "user.email", "dogbot@railway.app"], check=True)
+            subprocess.run(["git", "config", "user.name",  "DogBot"],             check=True)
+            subprocess.run(["git", "pull", "--rebase", authed, "master"], capture_output=True)
+            subprocess.run(["git", "add", ACTIVITY_FILE], check=True)
+            if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
+                ts = datetime.now().strftime("%Y-%m-%d %H:%M")
+                subprocess.run(["git", "commit", "-m", f"Activity update — {ts}"], check=True)
+                subprocess.run(["git", "push", authed, "master"], check=True)
+                print("[Community] Activity pushed to GitHub.")
+            _last_activity_push = time.time()
+        except Exception as e:
+            print(f"[Community] Push failed: {e}")
+
+
 def _parse_deadline(text):
     """Parse '7d', '2h30m', '1d12h', or 'YYYY-MM-DD HH:MM' into a UTC timestamp."""
     now = datetime.now(timezone.utc).timestamp()
@@ -946,6 +1081,19 @@ async def check_reminders():
     if features.get("booster_giveaway_enabled") and now.hour == 13 and now.minute == 55 and "booster_refresh" not in _reminders_sent:
         _reminders_sent["booster_refresh"] = True
         await _do_booster_refresh()
+
+    # Community member: persist activity, push hourly, daily promotion check at 12:00
+    if _activity_dirty and time.time() - _last_activity_save > 300:
+        _save_activity()
+    if SERVER_ID == "rs" and time.time() - _last_activity_push > 3600 and _activity:
+        _save_activity()
+        await asyncio.get_event_loop().run_in_executor(None, _push_activity_to_github)
+    if now.hour == 12 and now.minute == 0 and "community" not in _reminders_sent:
+        _reminders_sent["community"] = True
+        try:
+            await _run_community_check()
+        except Exception as e:
+            print(f"[Community] Check failed: {e}")
 
     # Hourly score push back to GitHub
     if _scores_dirty and time.time() - _last_score_push > SCORE_PUSH_INTERVAL:
@@ -1209,6 +1357,9 @@ async def on_message(message):
     if message.author == bot.user:
         return
 
+    if message.guild and not message.author.bot:
+        _track_activity(message.author.id, "msgs")
+
     # Trivia event: collect Q: / A: submissions
     _feats = load_features()
     if (_feats.get("trivia_event_enabled") and
@@ -1304,6 +1455,9 @@ def _update_question_score(question_text, correct_delta=0, incorrect_delta=0):
 async def on_raw_reaction_add(payload):
     if payload.user_id == bot.user.id:
         return
+
+    if payload.guild_id and payload.channel_id == int(load_features().get("doggle_channel", 0) or 0):
+        _track_activity(payload.user_id, "reacts")
 
     # Question score tracking
     tracking = load_question_tracking()
@@ -1926,6 +2080,28 @@ async def giveawaypick_cmd(ctx, message_id: int = None):
         f"🎉 **(Late announcement)** Congratulations {winner.mention}! You won {prize_txt}!"
     )
     await ctx.send(f"✅ Winner announced: **{winner.display_name}** ({len(entrants)} entrants)")
+
+
+@bot.command(name="progress")
+async def progress_cmd(ctx):
+    """Show progress toward the Community member role."""
+    feats = load_features()
+    if SERVER_ID != "rs" or not feats.get("community_enabled"):
+        return
+    role_name = feats.get("community_role", "Community member")
+    role = discord.utils.get(ctx.guild.roles, name=role_name)
+    if role and role in ctx.author.roles:
+        await ctx.send(f"🌟 You already have **{role_name}**!")
+        return
+    stats, th, ok = _community_progress(ctx.author, feats)
+    labels = {"days_in_server": "Days in server", "active_days": "Active days",
+              "msgs": "Messages", "reacts": "Doggle/question reactions"}
+    lines = [f"**Progress toward {role_name}**"]
+    for k in th:
+        mark = "✅" if stats[k] >= th[k] else "⬜"
+        lines.append(f"{mark} {labels[k]}: {min(stats[k], th[k])}/{th[k]}")
+    lines.append("The role is granted automatically every day at 12:00." if ok else "Keep chatting and playing Doggle!")
+    await ctx.send("\n".join(lines))
 
 
 @bot.command(name="doggle")
