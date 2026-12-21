@@ -737,7 +737,6 @@ def _track_activity(user_id, kind):
 
 def _community_thresholds(feats):
     return {
-        "days_in_server": int(feats.get("community_min_days_in_server", 7)),
         "active_days":    int(feats.get("community_min_active_days", 5)),
         "msgs":           int(feats.get("community_min_messages", 30)),
         "reacts":         int(feats.get("community_min_reactions", 3)),
@@ -748,10 +747,7 @@ def _community_progress(member, feats):
     """Returns (stats, thresholds, all_met)."""
     th = _community_thresholds(feats)
     d = _load_activity().get(str(member.id), {})
-    joined = member.joined_at
-    days_in = (datetime.now(timezone.utc) - joined).days if joined else 0
     stats = {
-        "days_in_server": days_in,
         "active_days":    len(d.get("days", [])),
         "msgs":           d.get("msgs", 0),
         "reacts":         d.get("reacts", 0),
@@ -2094,7 +2090,7 @@ async def progress_cmd(ctx):
         await ctx.send(f"🌟 You already have **{role_name}**!")
         return
     stats, th, ok = _community_progress(ctx.author, feats)
-    labels = {"days_in_server": "Days in server", "active_days": "Active days",
+    labels = {"active_days": "Active days",
               "msgs": "Messages", "reacts": "Doggle/question reactions"}
     lines = [f"**Progress toward {role_name}**"]
     for k in th:

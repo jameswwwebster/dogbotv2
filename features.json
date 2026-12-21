@@ -28,7 +28,6 @@
     "community_enabled": false,
     "community_role": "Community member",
     "community_log_channel": 473211044307664907,
-    "community_min_days_in_server": 7,
     "community_min_active_days": 5,
     "community_min_messages": 30,
     "community_min_reactions": 3
