@@ -1,5 +1,6 @@
 import asyncio
 import contextlib
+import io
 import discord
 import fcntl
 import json
@@ -1903,6 +1904,49 @@ async def triviadebug_cmd(ctx):
     if out_perms:
         lines.append(f"  • Send messages: {'✅' if out_perms.send_messages else '❌'}")
     await ctx.send("\n".join(lines))
+
+
+@bot.command(name="roleaudit")
+async def roleaudit_cmd(ctx):
+    """Admin only, read-only: report every role and what it grants."""
+    if not ctx.guild or not ctx.author.guild_permissions.administrator:
+        await ctx.send("❌ Admins only.")
+        return
+    guild = ctx.guild
+    try:
+        await asyncio.wait_for(guild.chunk(), timeout=10)
+    except Exception:
+        pass
+    boss = {_rr_role_name(e) for e in load_reaction_roles()["roles"].values()}
+    everyone = guild.default_role.permissions
+    me = guild.me
+    out = [
+        f"Server: {guild.name}",
+        f"Boost level: {guild.premium_tier} ({guild.premium_subscription_count} boosts)",
+        f"Role icons available: {'ROLE_ICONS' in guild.features}",
+        f"DogBot top role: {me.top_role.name} (position {me.top_role.position}), Manage Roles: {me.guild_permissions.manage_roles}",
+        f"Members cached: {len(guild.members)}/{guild.member_count}",
+        "",
+    ]
+    for role in reversed(guild.roles):
+        flags = [n for n, on in (("managed", role.managed), ("shown separately", role.hoist),
+                                 ("pingable", role.mentionable), ("coloured", role.colour.value != 0),
+                                 ("has icon", bool(role.icon or role.unicode_emoji))) if on]
+        extra = [n for n, v in role.permissions if v and not getattr(everyone, n)]
+        out.append(f"[{role.position}] {role.name} | id {role.id} | {len(role.members)} members"
+                   f"{' | BOSS TAG' if role.name in boss else ''}")
+        out.append(f"    flags: {', '.join(flags) or 'none'}")
+        out.append(f"    permissions beyond @everyone: {', '.join(extra) or 'none'}")
+        for ch in guild.channels:
+            ow = ch.overwrites.get(role)
+            if ow is None:
+                continue
+            allow = [n for n, v in ow if v is True]
+            deny = [n for n, v in ow if v is False]
+            if allow or deny:
+                out.append(f"    #{ch.name}: allow [{', '.join(allow)}] deny [{', '.join(deny)}]")
+    data = io.BytesIO("\n".join(out).encode("utf-8"))
+    await ctx.send("Role audit (read-only):", file=discord.File(data, filename="role_audit.txt"))
 
 
 @bot.command(name="rrdebug")
