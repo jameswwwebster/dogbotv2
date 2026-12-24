@@ -6,6 +6,12 @@
             "role_id": 1585725351886200934,
             "name": "Skillful Skiller",
             "description": "One of those amazing skillers!"
+        },
+        {
+            "emoji": "<:GiveMeRNG:1585729075970969670>",
+            "role_id": 1584948912303767593,
+            "name": "Give Me RNG",
+            "description": "Sometimes maybe lucky, sometimes maybe not lucky"
         }
     ]
 }
