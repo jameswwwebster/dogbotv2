@@ -12,6 +12,24 @@
             "role_id": 1584948912303767593,
             "name": "Give Me RNG",
             "description": "Sometimes maybe lucky, sometimes maybe not lucky"
+        },
+        {
+            "emoji": "<:ClueChaser:1585729098439991389>",
+            "role_id": 1584943501857263799,
+            "name": "Clue Chaser",
+            "description": "So many caskets!!!!!"
+        },
+        {
+            "emoji": "<:CollectionLogger:1585729004273410271>",
+            "role_id": 1585728274640797696,
+            "name": "Collection Logger",
+            "description": "Theee CollectionDo--- Log"
+        },
+        {
+            "emoji": "<:CollectorOfPets:1585729031679246597>",
+            "role_id": 1585724321807073472,
+            "name": "Collector Of Pets",
+            "description": "Pets in Runescape or IRL!"
         }
     ]
 }
