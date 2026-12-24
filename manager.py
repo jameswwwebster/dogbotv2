@@ -89,6 +89,16 @@ def load_features():
 def save_features(d):
     with open(_f("features"), "w") as f: json.dump(d, f, indent=4)
 
+def load_badges():
+    data = {"channel_id": 969324314983804948, "badges": []}
+    p = _f("badges")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f: data.update(json.load(f))
+    return data
+
+def save_badges(d):
+    with open(_f("badges"), "w", encoding="utf-8") as f: json.dump(d, f, indent=4, ensure_ascii=False)
+
 def load_push_messages():
     p = _f("push_messages")
     if not os.path.exists(p): return []
@@ -248,6 +258,7 @@ class ManagerApp(tk.Tk):
             ("🔧 Utility",        self._build_utility_tab),
             ("🎭 Reaction Roles", self._build_reaction_roles_tab),
             ("📅 Preset Events",  self._build_preset_events_tab),
+            ("🏅 Badges",         self._build_badges_tab),
         ]:
             f = tk.Frame(nb, bg=BG)
             nb.add(f, text=name)
@@ -1271,6 +1282,122 @@ class ManagerApp(tk.Tk):
     def _clear_rr(self):
         self._rr_emote_var.set(""); self._rr_role_var.set(""); self._rr_name_var.set("")
         self._rr_lb.selection_clear(0, "end")
+
+    # ── Badges ────────────────────────────────────────────────────────────────
+
+    def _build_badges_tab(self, p):
+        section(p, "Badges", "Members react to pick one badge. Picking another replaces it.")
+
+        lf, self._badge_lb = scrolled_lb(p, 52, 10)
+        lf.pack(padx=20, fill="x")
+        self._badge_lb.bind("<<ListboxSelect>>", self._on_badge_sel)
+
+        self._badge_emoji_var = tk.StringVar()
+        self._badge_role_var  = tk.StringVar()
+        self._badge_name_var  = tk.StringVar()
+        self._badge_desc_var  = tk.StringVar()
+        row = field_row(p, ["Badge emoji (<:name:id> or id)", "Role ID", "Role name"], [2, 2, 2])
+        inp(row, self._badge_emoji_var).grid(row=1, column=0, padx=(0, 4), sticky="ew")
+        inp(row, self._badge_role_var ).grid(row=1, column=1, padx=(4, 4), sticky="ew")
+        inp(row, self._badge_name_var ).grid(row=1, column=2, padx=(4, 0), sticky="ew")
+        row2 = field_row(p, ["Description"], [1])
+        inp(row2, self._badge_desc_var).grid(row=1, column=0, sticky="ew")
+
+        bf = tk.Frame(p, bg=BG)
+        bf.pack(padx=20, pady=(8, 2), fill="x")
+        btn(bf, "Add / Update", ACCENT, self._add_badge  ).pack(side="left", expand=True, fill="x", padx=(0, 4))
+        btn(bf, "Delete",       RED,    self._del_badge  ).pack(side="left", expand=True, fill="x", padx=4)
+        btn(bf, "Clear",        GREY,   self._clear_badge).pack(side="left", expand=True, fill="x", padx=(4, 0))
+
+        bf2 = tk.Frame(p, bg=BG)
+        bf2.pack(padx=20, pady=(2, 8), fill="x")
+        btn(bf2, "↑ Move Up",   GREY, lambda: self._move_badge(-1)).pack(side="left", expand=True, fill="x", padx=(0, 4))
+        btn(bf2, "↓ Move Down", GREY, lambda: self._move_badge(1) ).pack(side="left", expand=True, fill="x", padx=(4, 0))
+
+        self._badge_ch_var = tk.StringVar(value=str(load_badges()["channel_id"]))
+        row3 = field_row(p, ["Channel ID for the badge message"], [1])
+        inp(row3, self._badge_ch_var).grid(row=1, column=0, sticky="ew")
+
+        btn(p, "Save & Deploy", GREEN, self._deploy_badges).pack(padx=20, pady=(12, 6), fill="x")
+        self._refresh_badges()
+
+    def _refresh_badges(self, select=None):
+        self._badge_lb.delete(0, tk.END)
+        for b in load_badges()["badges"]:
+            self._badge_lb.insert(tk.END, f"{b['name']}  |  {b['role_id']}  |  {b['emoji']}")
+        if select is not None:
+            self._badge_lb.selection_set(select)
+
+    def _on_badge_sel(self, _=None):
+        sel = self._badge_lb.curselection()
+        if not sel: return
+        b = load_badges()["badges"][sel[0]]
+        self._badge_emoji_var.set(b["emoji"])
+        self._badge_role_var.set(str(b["role_id"]))
+        self._badge_name_var.set(b["name"])
+        self._badge_desc_var.set(b.get("description", ""))
+
+    def _add_badge(self):
+        emoji = self._badge_emoji_var.get().strip()
+        role  = self._badge_role_var.get().strip()
+        name  = self._badge_name_var.get().strip()
+        if not (emoji and role and name):
+            messagebox.showwarning("Missing field", "Emoji, role ID and role name are required."); return
+        if not role.isdigit():
+            messagebox.showwarning("Invalid role ID", "Role ID must be a number."); return
+        data = load_badges()
+        badge = {"emoji": emoji, "role_id": int(role), "name": name,
+                 "description": self._badge_desc_var.get().strip()}
+        sel = self._badge_lb.curselection()
+        idx = sel[0] if sel else next(
+            (i for i, b in enumerate(data["badges"]) if b["role_id"] == int(role)), None)
+        if any(i != idx and (b["emoji"] == emoji or b["role_id"] == int(role))
+               for i, b in enumerate(data["badges"])):
+            messagebox.showwarning("Already used", "Another badge already uses that emoji or role."); return
+        if idx is None:
+            if len(data["badges"]) >= 20:
+                messagebox.showwarning("Full", "Discord allows 20 different reactions per message."); return
+            data["badges"].append(badge)
+        else:
+            data["badges"][idx] = badge
+        save_badges(data)
+        self._refresh_badges()
+        self._clear_badge()
+        self.set_status("Saved. Deploy to apply.")
+
+    def _del_badge(self):
+        sel = self._badge_lb.curselection()
+        if not sel: return
+        data = load_badges()
+        data["badges"].pop(sel[0])
+        save_badges(data)
+        self._refresh_badges()
+        self._clear_badge()
+        self.set_status("Deleted. Deploy to apply.")
+
+    def _clear_badge(self):
+        for v in (self._badge_emoji_var, self._badge_role_var, self._badge_name_var, self._badge_desc_var):
+            v.set("")
+        self._badge_lb.selection_clear(0, tk.END)
+
+    def _move_badge(self, step):
+        sel = self._badge_lb.curselection()
+        if not sel: return
+        data = load_badges()
+        i, j = sel[0], sel[0] + step
+        if not 0 <= j < len(data["badges"]): return
+        data["badges"][i], data["badges"][j] = data["badges"][j], data["badges"][i]
+        save_badges(data)
+        self._refresh_badges(select=j)
+
+    def _deploy_badges(self):
+        ch = self._badge_ch_var.get().strip()
+        if not ch.isdigit():
+            messagebox.showwarning("Invalid channel", "Channel ID must be a number."); return
+        data = load_badges()
+        data["channel_id"] = int(ch)
+        save_badges(data)
+        self.deploy()
 
     # ── Preset Events ─────────────────────────────────────────────────────────
 

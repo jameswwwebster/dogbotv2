@@ -49,6 +49,7 @@ REACTION_ROLES_FILE    = _f("reaction_roles")
 BATTLE_PETS_FILE       = _f("battle_pets")
 DOGGLE_FILE            = os.path.join(_DIR, "doggle_boards.json")
 ACTIVITY_FILE          = _f("activity")
+BADGES_FILE            = _f("badges")
 
 QUESTION_REACTION_WINDOW = 24 * 60 * 60  # seconds
 
@@ -1291,6 +1292,11 @@ async def on_ready():
     # Battle of the Pets: reattach if one is stored
     await _reattach_battle_pets()
 
+    try:
+        print(f"[Badges] {await _sync_badge_message()}")
+    except Exception as e:
+        print(f"[Badges] Sync failed: {e}")
+
     # Sync the roles info message and add emotes
     await _sync_roles_message()
     rr = load_reaction_roles()
@@ -1456,6 +1462,10 @@ async def on_raw_reaction_add(payload):
     if payload.guild_id and payload.channel_id == int(load_features().get("doggle_channel", 0) or 0):
         _track_activity(payload.user_id, "reacts")
 
+    if payload.message_id == _badge_message_id:
+        await _handle_badge_reaction(payload, added=True)
+        return
+
     # Question score tracking
     tracking = load_question_tracking()
     entry = tracking.get(str(payload.message_id))
@@ -1534,6 +1544,10 @@ async def on_raw_reaction_add(payload):
 @bot.event
 async def on_raw_reaction_remove(payload):
     if payload.user_id == bot.user.id:
+        return
+
+    if payload.message_id == _badge_message_id:
+        await _handle_badge_reaction(payload, added=False)
         return
 
     # Question score tracking
@@ -1947,6 +1961,183 @@ async def roleaudit_cmd(ctx):
                 out.append(f"    #{ch.name}: allow [{', '.join(allow)}] deny [{', '.join(deny)}]")
     data = io.BytesIO("\n".join(out).encode("utf-8"))
     await ctx.send("Role audit (read-only):", file=discord.File(data, filename="role_audit.txt"))
+
+
+# ── Badges ───────────────────────────────────────────────────────────────────
+
+BADGES_HEADER = "🏅 **Choose your badge**"
+_badge_message_id = None
+_badge_locks = {}
+
+
+def load_badges():
+    data = {"channel_id": 969324314983804948, "badges": []}
+    if os.path.exists(BADGES_FILE):
+        with open(BADGES_FILE, "r", encoding="utf-8") as f:
+            data.update(json.load(f))
+    return data
+
+
+def _badge_matches(badge, emoji):
+    """emoji is a discord.PartialEmoji."""
+    stored = str(badge.get("emoji", "")).strip()
+    m = re.search(r"\d{15,}", stored)
+    if m:
+        return emoji.id == int(m.group())
+    return emoji.id is None and str(emoji) == stored
+
+
+def _badge_emoji(badge):
+    """Returns something usable for add_reaction and message text, or None."""
+    stored = str(badge.get("emoji", "")).strip()
+    m = re.fullmatch(r"<(a?):(\w+):(\d+)>", stored)
+    if m:
+        return discord.PartialEmoji(name=m.group(2), id=int(m.group(3)), animated=bool(m.group(1)))
+    if stored.isdigit():
+        return bot.get_emoji(int(stored))
+    return stored or None
+
+
+def _badge_role_problem(role):
+    """Badges are self-service, so a badge role may not grant anything."""
+    boss = {_rr_role_name(e) for e in load_reaction_roles()["roles"].values()}
+    if role.name in boss:
+        return "it is a boss tag"
+    if role.managed or role.is_default():
+        return "it is managed by Discord or an integration"
+    everyone = role.guild.default_role.permissions
+    if any(v and not getattr(everyone, n) for n, v in role.permissions):
+        return "it grants permissions"
+    for ch in role.guild.channels:
+        ow = ch.overwrites.get(role)
+        if ow and any(v is True for _, v in ow):
+            return f"it gives access in #{ch.name}"
+    if role >= role.guild.me.top_role:
+        return "it is above DogBot's role"
+    return None
+
+
+async def _sync_badge_message():
+    """Edit the existing badge message, or post one. Returns a status line."""
+    global _badge_message_id
+    data = load_badges()
+    if SERVER_ID != "rs" or not data["badges"]:
+        return "No badges configured."
+    ch_id = int(data["channel_id"])
+    channel = bot.get_channel(ch_id) or await bot.fetch_channel(ch_id)
+    lines = [BADGES_HEADER, "React to pick **one** badge. Remove your reaction to remove it.", ""]
+    for b in data["badges"]:
+        desc = f" - {b['description']}" if b.get("description") else ""
+        lines.append(f"{_badge_emoji(b) or '❔'} **{b['name']}**{desc}")
+    text = "\n".join(lines)
+    if len(text) > 2000:
+        return "❌ Badge message is over 2000 characters. Shorten the descriptions."
+    msg = None
+    async for m in channel.history(limit=200):
+        if m.author == bot.user and m.content.startswith(BADGES_HEADER):
+            msg = m
+            break
+    if msg:
+        await msg.edit(content=text)
+    else:
+        msg = await channel.send(text)
+    _badge_message_id = msg.id
+    failed = []
+    for b in data["badges"]:
+        try:
+            await msg.add_reaction(_badge_emoji(b))
+        except Exception as e:
+            print(f"[Badges] Could not add reaction for {b['name']}: {e}")
+            failed.append(b["name"])
+    note = f" Reaction failed for: {', '.join(failed)}" if failed else ""
+    return f"✅ Badge message updated in {channel.mention}.{note}"
+
+
+async def _badge_dm(member, text):
+    try:
+        await member.send(text)
+    except discord.HTTPException:
+        pass
+
+
+async def _handle_badge_reaction(payload, added):
+    data = load_badges()
+    badge = next((b for b in data["badges"] if _badge_matches(b, payload.emoji)), None)
+    guild = bot.get_guild(payload.guild_id)
+    if not badge or not guild:
+        return
+    async with _badge_locks.setdefault(payload.user_id, asyncio.Lock()):
+        member = None
+        try:
+            member = await guild.fetch_member(payload.user_id)
+            if member.bot:
+                return
+            role = guild.get_role(int(badge["role_id"]))
+            if not role:
+                raise ValueError("that role no longer exists")
+            has_it = any(r.id == role.id for r in member.roles)
+            if not added and not has_it:
+                return
+            problem = _badge_role_problem(role)
+            if problem:
+                raise ValueError(f"the role can't be self-assigned because {problem}")
+            if not added:
+                await member.remove_roles(role, reason="Badge removed")
+                await _badge_dm(member, f"Your **{badge['name']}** badge was removed.")
+                return
+
+            # Only ever remove roles that are on the badge list and safe to manage
+            listed = {int(b["role_id"]) for b in data["badges"]} - {role.id}
+            old = [r for r in member.roles if r.id in listed and not _badge_role_problem(r)]
+            if old:
+                await member.remove_roles(*old, reason="Badge switched")
+            if not has_it:
+                await member.add_roles(role, reason="Badge picked")
+                await _badge_dm(member, f"Your badge is now **{badge['name']}**!")
+        except Exception as e:
+            print(f"[Badges] Failed for user {payload.user_id} ({badge['name']}): {e}")
+            if member:
+                await _badge_dm(member, f"❌ Couldn't change your badge: {e}. Please tell a staff member.")
+            return
+
+        # Take the member's other reactions off so only the current badge stays ticked
+        try:
+            channel = bot.get_channel(payload.channel_id) or await bot.fetch_channel(payload.channel_id)
+            msg = await channel.fetch_message(payload.message_id)
+            for reaction in msg.reactions:
+                e = reaction.emoji
+                partial = e if isinstance(e, discord.PartialEmoji) else discord.PartialEmoji(
+                    name=getattr(e, "name", str(e)), id=getattr(e, "id", None))
+                other = next((b for b in data["badges"] if _badge_matches(b, partial)), None)
+                if other and other is not badge:
+                    async for u in reaction.users():
+                        if u.id == member.id:
+                            await msg.remove_reaction(e, member)
+                            break
+        except Exception as e:
+            print(f"[Badges] Could not clear old reactions (needs Manage Messages): {e}")
+
+
+@bot.command(name="badges")
+async def badges_cmd(ctx):
+    """Admin only: refresh the badge message and show how many members use each badge."""
+    if not ctx.guild or not ctx.author.guild_permissions.administrator:
+        await ctx.send("❌ Admins only.")
+        return
+    try:
+        lines = [await _sync_badge_message()]
+    except Exception as e:
+        print(f"[Badges] Sync failed: {e}")
+        lines = [f"❌ Could not update the badge message: {e}"]
+    for b in load_badges()["badges"]:
+        role = ctx.guild.get_role(int(b["role_id"]))
+        if not role:
+            lines.append(f"**{b['name']}**: ❌ role not found")
+            continue
+        problem = _badge_role_problem(role)
+        warn = f" ⚠️ blocked, {problem}" if problem else ""
+        lines.append(f"**{b['name']}**: {len(role.members)} members{warn}")
+    await ctx.send("\n".join(lines), allowed_mentions=discord.AllowedMentions.none())
 
 
 @bot.command(name="rrdebug")
