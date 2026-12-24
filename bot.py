@@ -1149,7 +1149,7 @@ async def _sync_roles_message():
         guild_role   = discord.utils.get(channel.guild.roles, name=role_name)
         role_mention = guild_role.mention if guild_role else f"@{role_name}"
         lines.append(f"{emote} - {role_mention} - {display_name}")
-    content = "\n".join(lines)
+    content = "\u200b\n" + "\n".join(lines)  # blank line above (Discord trims a bare newline)
     no_ping = discord.AllowedMentions(roles=False)
 
     # Try the saved message ID first
