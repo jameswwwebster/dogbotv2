@@ -26,5 +26,12 @@
         "end_at": 1798135200.0,
         "winners": 1,
         "message_id": null
+    },
+    {
+        "channel_id": 478724610330722305,
+        "prize": "50m",
+        "end_at": 1798740000.0,
+        "winners": 5,
+        "message_id": null
     }
 ]
