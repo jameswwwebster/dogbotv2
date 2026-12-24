@@ -30,6 +30,12 @@
             "role_id": 1585724321807073472,
             "name": "Collector Of Pets",
             "description": "Pets in Runescape or IRL!"
+        },
+        {
+            "emoji": "<:BossingEnthousiast:1585733943309762720>",
+            "role_id": 1585733978533404853,
+            "name": "Bossing Enthousiast",
+            "description": "One billion bosskills or maybe a lot of CA's done!"
         }
     ]
 }
