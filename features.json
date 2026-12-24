@@ -8,7 +8,7 @@
     "spank_enabled": true,
     "mod_role": "Moderators",
     "pickgroupboss_enabled": true,
-    "daily_question_enabled": true,
+    "daily_question_enabled": false,
     "daily_question_time": "10:00",
     "daily_question_channel": 1581646585958502450,
     "flirt_enabled": true,
