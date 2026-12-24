@@ -1111,7 +1111,16 @@ async def check_reminders():
                 print(f"[Reminders] Channel {reminder['channel_id']} not found.")
 
 
+_rr_live_id = None  # the role list message currently in the channel
+
+
+def _rr_target_ids(rr):
+    """Every message whose reactions count as reaction roles."""
+    return {i for i in (rr.get("message_id"), rr.get("info_message_id"), _rr_live_id) if i}
+
+
 async def _sync_roles_message():
+    global _rr_live_id
     rr = load_reaction_roles()
     channel = bot.get_channel(rr["channel_id"])
     if not channel:
@@ -1149,6 +1158,7 @@ async def _sync_roles_message():
         try:
             msg = await channel.fetch_message(info_id)
             await msg.edit(content=content, allowed_mentions=no_ping)
+            _rr_live_id = msg.id
             print("[ReactionRoles] Info message updated.")
             return
         except discord.NotFound:
@@ -1161,6 +1171,7 @@ async def _sync_roles_message():
     async for m in channel.history(limit=50):
         if m.author == bot.user and "react to the appropriate emoji" in m.content:
             await m.edit(content=content, allowed_mentions=no_ping)
+            _rr_live_id = m.id
             rr["info_message_id"] = m.id
             save_reaction_roles(rr)
             await asyncio.get_event_loop().run_in_executor(None, _push_reaction_roles_to_github)
@@ -1169,6 +1180,7 @@ async def _sync_roles_message():
 
     # Nothing found — send once and save the ID
     msg = await channel.send(content, allowed_mentions=no_ping)
+    _rr_live_id = msg.id
     rr["info_message_id"] = msg.id
     save_reaction_roles(rr)
     await asyncio.get_event_loop().run_in_executor(None, _push_reaction_roles_to_github)
@@ -1300,8 +1312,8 @@ async def on_ready():
     # Sync the roles info message and add emotes
     await _sync_roles_message()
     rr = load_reaction_roles()
-    # Use message_id if set, otherwise fall back to info_message_id (the text list message)
-    _rr_react_id = rr.get("message_id") or rr.get("info_message_id")
+    # Prefer the list message that is in the channel now; the saved message_id can be stale
+    _rr_react_id = _rr_live_id or rr.get("message_id") or rr.get("info_message_id")
     if _rr_react_id and rr.get("channel_id") and rr["roles"]:
         rr_channel = bot.get_channel(rr["channel_id"])
         if not rr_channel:
@@ -1478,8 +1490,7 @@ async def on_raw_reaction_add(payload):
 
     # Reaction roles
     rr = load_reaction_roles()
-    _rr_target_id = rr.get("message_id") or rr.get("info_message_id")
-    if _rr_target_id and payload.message_id == _rr_target_id:
+    if payload.message_id in _rr_target_ids(rr):
         emoji_str = str(payload.emoji)
         rr_entry  = rr["roles"].get(emoji_str)
         role_name = _rr_role_name(rr_entry) if rr_entry else None
@@ -1562,8 +1573,7 @@ async def on_raw_reaction_remove(payload):
 
     # Reaction roles
     rr = load_reaction_roles()
-    _rr_target_id = rr.get("message_id") or rr.get("info_message_id")
-    if _rr_target_id and payload.message_id == _rr_target_id:
+    if payload.message_id in _rr_target_ids(rr):
         rr_entry  = rr["roles"].get(str(payload.emoji))
         role_name = _rr_role_name(rr_entry) if rr_entry else None
         if role_name:

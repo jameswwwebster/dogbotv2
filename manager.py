@@ -1199,6 +1199,12 @@ class ManagerApp(tk.Tk):
         self._refresh_rr()
 
     def _rr_readd_emotes(self):
+        # A deploy with no changes does not restart the bot, so record the request
+        repo = os.path.dirname(os.path.realpath(__file__))
+        subprocess.run(["git", "pull", "--rebase", "--autostash"], cwd=repo, capture_output=True, timeout=15)
+        feats = load_features()
+        feats["rr_readd_requested"] = int(datetime.now().timestamp())
+        save_features(feats)
         self.set_status("Deploying — bot will re-add all reactions on restart...")
         self.deploy()
 
